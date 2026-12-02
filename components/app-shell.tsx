@@ -2,20 +2,16 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CurrentAppUser } from "@/lib/auth/types";
 
+// Only sections backed by live data are listed. Overview, Certifications, Fieldbook,
+// Labs, Team, Reviews, People, Reports, Admin and Settings still run on mock data
+// or placeholders, so they stay out of the nav until they are wired up.
 const navigation = [
-  ["Overview", "/"],
   ["Training", "/training"],
   ["Study Center", "/study"],
-  ["Certifications", "/certifications"],
-  ["Fieldbook", "/reference"],
-  ["Labs", "/labs"],
-  ["Team", "/instructor"],
-  ["Reviews", "/reviews"],
-  ["People", "/people"],
-  ["Reports", "/reports"],
-  ["Admin", "/admin"],
-  ["Settings", "/settings"],
 ] as const;
+
+// People shows other learners' progress, so it is limited to the roles allowed to see it.
+const managerNavigation = [["People", "/people"]] as const;
 
 function initialsFor(displayName: string | undefined) {
   if (!displayName) return "?";
@@ -31,12 +27,12 @@ export function AppShell({ children, currentUser }: { children: ReactNode; curre
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[16rem_1fr]">
       <aside className="border-b border-slate-800 bg-slate-950 px-5 py-5 text-white lg:min-h-screen lg:border-b-0 lg:border-r">
-        <Link className="block" href="/">
+        <Link className="block" href="/training">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">CIVIX</span>
           <span className="block text-lg font-semibold">Academy Console</span>
         </Link>
         <nav aria-label="Primary navigation" className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:grid">
-          {navigation.map(([label, href]) => (
+          {[...navigation, ...(currentUser.roles.some((role) => role === "admin" || role === "zone_manager") ? managerNavigation : [])].map(([label, href]) => (
             <Link className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white" href={href} key={href}>
               {label}
             </Link>

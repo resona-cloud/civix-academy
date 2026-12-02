@@ -1,16 +1,6 @@
-import { PageHeader } from "@/components/page-header";
-import { StatCard } from "@/components/stat-card";
+import { redirect } from "next/navigation";
 
-export default function DashboardPage() {
-  return (
-    <>
-      <PageHeader title="Overview" description="Training, certification, and field-readiness activity." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active training" value="—" />
-        <StatCard label="Certifications" value="—" />
-        <StatCard label="Lab attempts" value="—" />
-        <StatCard label="Active agents" value="—" />
-      </div>
-    </>
-  );
+// The Overview dashboard is placeholder-only for now; Training is the home screen.
+export default function HomePage() {
+  redirect("/training");
 }
