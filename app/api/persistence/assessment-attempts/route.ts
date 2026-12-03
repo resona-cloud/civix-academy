@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mapAssessmentQuestionRow } from "@/lib/study-center/queries";
+import { examAllowance } from "@/lib/learning-engine/attempt-limit";
 import { scoreQuestion, withFeedback } from "@/lib/learning-engine/scoring";
 import type { QuestionResponse } from "@/lib/learning-engine/types";
 import { getPersistenceContext } from "@/lib/persistence/server-auth";
@@ -53,6 +54,22 @@ export async function POST(request: NextRequest) {
     const examAssessment = await context.client.from("assessments").select("id").eq("course_id", assessment.data.course_id).eq("assessment_type", "exam").maybeSingle();
     if (examAssessment.error || !examAssessment.data) return NextResponse.json({ error: "No question pool configured for this course" }, { status: 400 });
     poolAssessmentId = examAssessment.data.id;
+  }
+
+  // Checked before grading, so a refused request reveals nothing about answers.
+  const isExam = assessment.data.assessment_type === "exam";
+  const history = await context.client
+    .from("assessment_attempts")
+    .select("submitted_at, passed")
+    .eq("user_id", context.user.id)
+    .eq("assessment_id", poolAssessmentId);
+  if (history.error) return NextResponse.json({ error: history.error.message }, { status: 400 });
+  const submitted = (history.data ?? []).map((attempt) => attempt.submitted_at);
+  if (isExam) {
+    const allowance = examAllowance(submitted);
+    if (allowance.remaining === 0) return NextResponse.json({ error: "Exam attempt limit reached", retry_at: allowance.retry_at }, { status: 429 });
+  } else if (!(history.data ?? []).some((attempt) => attempt.passed)) {
+    return NextResponse.json({ error: "Pass the course exam before taking quick reviews" }, { status: 403 });
   }
 
   // Grading happens here, server-side, from questions re-fetched from the
@@ -122,20 +139,14 @@ export async function POST(request: NextRequest) {
     await serviceClient.from("enrollments").update({ next_quick_review_due_at: dueAt }).eq("user_id", context.user.id).eq("course_id", assessment.data.course_id);
   }
 
-  // Explanations give the answers away, and quick reviews draw from the exam's
-  // questions, so they are only sent to someone who has passed the exam.
-  const passedExam = await context.client
-    .from("assessment_attempts")
-    .select("id")
-    .eq("user_id", context.user.id)
-    .eq("assessment_id", poolAssessmentId)
-    .eq("passed", true)
-    .limit(1);
-  const reveal = Boolean(passedExam.data?.length);
+  // Explanations give the answers away, so a failed exam only shows which
+  // questions were right. Quick reviews are already limited to people who passed.
+  const reveal = !isExam || passed === true || (history.data ?? []).some((attempt) => attempt.passed);
   const feedback = results.map((result, index) => {
     const question = questions[index];
     return reveal && question ? withFeedback(question, result) : result;
   });
+  const allowance = isExam ? examAllowance([...submitted, data.submitted_at]) : undefined;
 
-  return NextResponse.json({ data, results: feedback });
+  return NextResponse.json({ data, results: feedback, allowance });
 }

@@ -2,7 +2,7 @@
 
 import { getMockCurrentUser } from "@/lib/auth/mock-current-user";
 import { scoreQuestion, withFeedback } from "@/lib/learning-engine/scoring";
-import type { AssessmentQuestion, PublicQuestion, QuestionResponse, QuestionResult } from "@/lib/learning-engine/types";
+import type { Assessment, AssessmentQuestion, PublicQuestion, QuestionResponse, QuestionResult } from "@/lib/learning-engine/types";
 import { isBrowserSupabaseConfigured } from "@/lib/supabase/browser";
 import { persistenceRequest } from "./http";
 import { localId, readLocal, writeLocal } from "./local-store";
@@ -21,14 +21,14 @@ export async function loadAssessmentAttempt(assessmentId: string): Promise<Persi
 // With Supabase configured, grading only happens on the server and a failed
 // request is thrown to the caller. `questions` and `passing_score` are used
 // only by mock mode, whose questions still carry their answers.
-export async function recordAssessmentAttempt(input: { assessment_id: string; questions: PublicQuestion[]; passing_score: number; is_exam: boolean; responses: Record<string, QuestionResponse> }): Promise<PersistenceResult<{ attempt: AssessmentAttempt; results: QuestionResult[] }>> {
+export async function recordAssessmentAttempt(input: { assessment_id: string; questions: PublicQuestion[]; passing_score: number; is_exam: boolean; responses: Record<string, QuestionResponse> }): Promise<PersistenceResult<{ attempt: AssessmentAttempt; results: QuestionResult[]; allowance?: Assessment["allowance"] }>> {
   if (isBrowserSupabaseConfigured()) {
-    const remote = await persistenceRequest<{ data: AssessmentAttempt; results: QuestionResult[] }>("/api/persistence/assessment-attempts", {
+    const remote = await persistenceRequest<{ data: AssessmentAttempt; results: QuestionResult[]; allowance?: Assessment["allowance"] }>("/api/persistence/assessment-attempts", {
       method: "POST",
       body: JSON.stringify({ assessment_id: input.assessment_id, question_ids: input.questions.map((question) => question.id), responses: input.responses }),
     });
     if (!remote) throw new Error("Not signed in");
-    return { data: { attempt: remote.data, results: remote.results }, mode: "supabase" };
+    return { data: { attempt: remote.data, results: remote.results, allowance: remote.allowance }, mode: "supabase" };
   }
 
   const existing = readLocal<AssessmentAttempt | null>(key(input.assessment_id), null);

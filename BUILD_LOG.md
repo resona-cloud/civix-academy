@@ -338,3 +338,10 @@ Checkpoint record of completed work, for tracking builds and merge points.
   - Open: leaked-password protection (dashboard setting); lesson activity
     answers are still sent to the browser; exam retakes are unlimited and show
     which questions were wrong.
+- Exam retake limit: three graded attempts per person per exam in any 24 hours,
+  shown on the exam page. `0026_exam_attempt_limit.sql` (**not yet applied**)
+  enforces it in the database; the app also checks it before grading. Quick
+  reviews now open only after the course exam is passed, since they draw on the
+  same questions.
+  - Verified: `tsc --noEmit` and `next build` clean; the allowance calculation
+    and `0026` tested locally. **Not verified**: signed-in browser.

@@ -2,6 +2,13 @@
 
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
 
+export class PersistenceRequestError extends Error {
+  constructor(readonly status: number) {
+    super(`Persistence request failed (${status})`);
+    this.name = "PersistenceRequestError";
+  }
+}
+
 export async function persistenceRequest<T>(path: string, init?: RequestInit): Promise<T | null> {
   const client = createBrowserSupabaseClient();
   if (!client) return null;
@@ -17,6 +24,6 @@ export async function persistenceRequest<T>(path: string, init?: RequestInit): P
       ...init?.headers,
     },
   });
-  if (!response.ok) throw new Error(`Persistence request failed (${response.status})`);
+  if (!response.ok) throw new PersistenceRequestError(response.status);
   return response.json() as Promise<T>;
 }

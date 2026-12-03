@@ -87,6 +87,10 @@ export type Assessment = {
   // Absent for the mock fallback (which behaves like an exam). When present,
   // "quick_review" leaves grading ungated -- see AssessmentRenderer.
   assessment_type?: "exam" | "quick_review";
+  /** Exams only: attempts left today. Absent in mock mode. */
+  allowance?: { remaining: number; retry_at: string | null };
+  /** Quick reviews draw on exam questions, so they open once the exam is passed. */
+  needs_exam_pass?: boolean;
 };
 
 export type QuestionScore = {

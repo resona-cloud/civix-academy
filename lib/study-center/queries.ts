@@ -1,5 +1,6 @@
 import "server-only";
 
+import { examAllowance } from "@/lib/learning-engine/attempt-limit";
 import { toPublicQuestion } from "@/lib/learning-engine/public-question";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/service-role";
 import { createServerSupabaseClient, isServerSupabaseConfigured } from "@/lib/supabase/server";
@@ -180,6 +181,12 @@ export async function getRecommendedLesson(): Promise<StudyCenterResult<StudyLin
   };
 }
 
+// Courses whose exam this user has passed.
+async function passedExamCourseIds(client: NonNullable<Awaited<ReturnType<typeof getStudyCenterClient>>>["client"], userId: string) {
+  const { data } = await client.from("assessment_attempts").select("assessments!inner(course_id, assessment_type)").eq("user_id", userId).eq("passed", true).eq("assessments.assessment_type", "exam");
+  return new Set((data ?? []).map((row) => (row.assessments as unknown as { course_id: string }).course_id));
+}
+
 export async function getQuickReviewsDue(): Promise<StudyCenterResult<StudyLink[]>> {
   if (!isServerSupabaseConfigured()) return { data: mockQuickReviews, source: "mock" };
   const context = await getStudyCenterClient();
@@ -195,7 +202,9 @@ export async function getQuickReviewsDue(): Promise<StudyCenterResult<StudyLink[
     .lte("next_quick_review_due_at", new Date().toISOString());
   if (!dueEnrollments || dueEnrollments.length === 0) return { data: [], source: "supabase" };
 
-  const courseIds = dueEnrollments.map((row) => row.course_id);
+  const passed = await passedExamCourseIds(client, user.id);
+  const courseIds = dueEnrollments.map((row) => row.course_id).filter((id) => passed.has(id));
+  if (courseIds.length === 0) return { data: [], source: "supabase" };
   const { data: quickReviews } = await client
     .from("assessments")
     .select("id, course_id, title")
@@ -306,7 +315,7 @@ export async function getAssessmentForDisplay(assessmentId: string): Promise<Stu
   if (!isServerSupabaseConfigured()) return { data: null, source: "mock" };
   const context = await getStudyCenterClient();
   if (!context) return { data: null, source: "supabase" };
-  const { client } = context;
+  const { client, user } = context;
 
   const { data: assessment } = await client
     .from("assessments")
@@ -322,11 +331,21 @@ export async function getAssessmentForDisplay(assessmentId: string): Promise<Stu
   const questionClient = createServiceRoleSupabaseClient();
   if (!questionClient) return { data: null, source: "supabase" };
 
+  let allowance: { remaining: number; retry_at: string | null } | undefined;
+  let needsExamPass = false;
+  if (assessment.assessment_type === "exam") {
+    const { data: attempts, error } = await client.from("assessment_attempts").select("submitted_at").eq("user_id", user.id).eq("assessment_id", assessment.id);
+    if (error) return { data: null, source: "supabase" };
+    allowance = examAllowance((attempts ?? []).map((attempt) => attempt.submitted_at));
+  } else {
+    needsExamPass = !(await passedExamCourseIds(client, user.id)).has(assessment.course_id);
+  }
+
   let questionRows: QuestionRow[] = [];
   if (assessment.assessment_type === "exam") {
     const { data } = await questionClient.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", assessment.id).order("position", { ascending: true });
     questionRows = data ?? [];
-  } else {
+  } else if (!needsExamPass) {
     const { data: examAssessment } = await client.from("assessments").select("id").eq("course_id", assessment.course_id).eq("assessment_type", "exam").maybeSingle();
     if (examAssessment) {
       const { data } = await questionClient.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", examAssessment.id);
@@ -344,6 +363,8 @@ export async function getAssessmentForDisplay(assessmentId: string): Promise<Stu
       passing_score: assessment.passing_score ?? 0,
       questions: questionRows.map((row) => toPublicQuestion(mapAssessmentQuestionRow(row))),
       assessment_type: assessment.assessment_type,
+      allowance,
+      needs_exam_pass: needsExamPass,
     },
     source: "supabase",
   };
