@@ -1,5 +1,7 @@
 import "server-only";
 
+import { toPublicQuestion } from "@/lib/learning-engine/public-question";
+import { createServiceRoleSupabaseClient } from "@/lib/supabase/service-role";
 import { createServerSupabaseClient, isServerSupabaseConfigured } from "@/lib/supabase/server";
 import { mockCourseProgress, mockFlashcards, mockQuickReviews, mockRecommendedLessons, mockSavedBookmarks } from "@/lib/learning-engine/mock-data";
 import type { Assessment, AssessmentQuestion, CourseProgress, Flashcard, QuestionType, StudyLink } from "@/lib/learning-engine/types";
@@ -66,6 +68,7 @@ async function getPrimaryEnrollment(client: NonNullable<Awaited<ReturnType<typeo
     .from("enrollments")
     .select("id, course_id, status, next_quick_review_due_at, courses(id, title, repeat_review_interval_days)")
     .eq("user_id", userId)
+    .neq("status", "withdrawn")
     .order("enrolled_at", { ascending: true });
   if (!data || data.length === 0) return null;
   return data.find((row) => row.status !== "completed") ?? data[data.length - 1];
@@ -313,14 +316,20 @@ export async function getAssessmentForDisplay(assessmentId: string): Promise<Stu
     .maybeSingle();
   if (!assessment) return { data: null, source: "supabase" };
 
+  // The assessment row above was read as the viewer, so course access is
+  // already settled. Question rows hold the answer key: they are read
+  // server-side and stripped before leaving this function.
+  const questionClient = createServiceRoleSupabaseClient();
+  if (!questionClient) return { data: null, source: "supabase" };
+
   let questionRows: QuestionRow[] = [];
   if (assessment.assessment_type === "exam") {
-    const { data } = await client.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", assessment.id).order("position", { ascending: true });
+    const { data } = await questionClient.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", assessment.id).order("position", { ascending: true });
     questionRows = data ?? [];
   } else {
     const { data: examAssessment } = await client.from("assessments").select("id").eq("course_id", assessment.course_id).eq("assessment_type", "exam").maybeSingle();
     if (examAssessment) {
-      const { data } = await client.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", examAssessment.id);
+      const { data } = await questionClient.from("assessment_questions").select("id, assessment_id, question_type, prompt, explanation, points, position, data").eq("assessment_id", examAssessment.id);
       questionRows = shuffle(data ?? []).slice(0, assessment.question_count);
     }
   }
@@ -333,7 +342,7 @@ export async function getAssessmentForDisplay(assessmentId: string): Promise<Stu
       description: assessment.assessment_type === "exam" ? "Course exam -- 80% required to pass." : "Quick review -- a short, ungated retrieval check.",
       status: "published",
       passing_score: assessment.passing_score ?? 0,
-      questions: questionRows.map(mapAssessmentQuestionRow),
+      questions: questionRows.map((row) => toPublicQuestion(mapAssessmentQuestionRow(row))),
       assessment_type: assessment.assessment_type,
     },
     source: "supabase",

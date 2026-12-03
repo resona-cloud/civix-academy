@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
-import { listPublishedCourses } from "@/lib/training/queries";
+import { getLockedCourseIds, listPublishedCourses } from "@/lib/training/queries";
 
 export default async function TrainingPage() {
   const { data: courses, source } = await listPublishedCourses();
+  const lockedIds = await getLockedCourseIds(courses.map((course) => course.id));
 
   return (
     <>
@@ -17,7 +18,11 @@ export default async function TrainingPage() {
             <section className="rounded-xl border border-slate-200 bg-white p-6" key={course.id}>
               <h2 className="text-xl font-semibold">{course.title}</h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{course.description}</p>
-              <Link className="mt-5 inline-block text-sm font-semibold text-sky-700" href={`/training/${course.id}`}>View course -&gt;</Link>
+              {lockedIds.has(course.id) ? (
+                <p className="mt-5 text-sm font-semibold text-amber-800">Locked. Complete Resona Foundations to open this course.</p>
+              ) : (
+                <Link className="mt-5 inline-block text-sm font-semibold text-sky-700" href={`/training/${course.id}`}>View course -&gt;</Link>
+              )}
             </section>
           ))}
         </div>

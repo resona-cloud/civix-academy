@@ -29,6 +29,7 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
   const [persistenceMode, setPersistenceMode] = useState<PersistenceMode>("local");
   const [passedGateIds, setPassedGateIds] = useState<Set<string>>(() => new Set());
   const [passedResponses, setPassedResponses] = useState<Record<string, QuestionResponse>>({});
+  const [saveError, setSaveError] = useState<string | null>(null);
   const activePage = lesson.pages[activePageIndex];
   const activePageGateIds = activePage?.content_blocks.filter((block) => block.block_type === "activity" && block.content.gates_progress).map((block) => block.id) ?? [];
   const isActivePageLocked = activePageGateIds.some((id) => !passedGateIds.has(id));
@@ -77,7 +78,10 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
       const progress = progressResult.data;
       if (progress) {
         setVisitedPages(new Set(progress.visited_page_ids));
-        setCompletedPages(new Set(progress.completed_page_ids));
+        // Until a lesson is complete, a page whose required activity has no
+        // recorded pass has to be done again, or the lesson could never save.
+        const redo = new Set(progress.status === "completed" ? [] : lesson.pages.filter((page) => page.content_blocks.some((block) => block.block_type === "activity" && block.content.gates_progress && !nextPassedGateIds.has(block.id))).map((page) => page.id));
+        setCompletedPages(new Set(progress.completed_page_ids.filter((id) => !redo.has(id))));
         const lastIndex = lesson.pages.findIndex((page) => page.id === progress.last_page_id);
         if (lastIndex >= 0) setActivePageIndex(lastIndex);
       }
@@ -101,8 +105,15 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
 
   async function persistLessonProgress(lastPageId: string, visited: Set<string>, completed: Set<string>) {
     const progressPercent = lesson.pages.length ? Math.round((completed.size / lesson.pages.length) * 100) : 0;
-    const result = await saveProgress({ lesson_id: lesson.lesson.id, last_page_id: lastPageId, status: completed.size === lesson.pages.length ? "completed" : "in_progress", progress_percent: progressPercent, visited_page_ids: Array.from(visited), completed_page_ids: Array.from(completed) });
-    setPersistenceMode(result.mode);
+    try {
+      const result = await saveProgress({ lesson_id: lesson.lesson.id, last_page_id: lastPageId, status: completed.size === lesson.pages.length ? "completed" : "in_progress", progress_percent: progressPercent, visited_page_ids: Array.from(visited), completed_page_ids: Array.from(completed) });
+      setPersistenceMode(result.mode);
+      setSaveError(null);
+      return true;
+    } catch {
+      setSaveError("Your progress couldn't be saved. Check your connection and try again.");
+      return false;
+    }
   }
 
   function goToPage(index: number) {
@@ -137,12 +148,13 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
     setSavingNote(false);
   }
 
-  function markPageComplete() {
+  async function markPageComplete() {
+    const previous = completedPages;
     const nextCompleted = new Set(completedPages).add(activePage.id);
     const nextVisited = new Set(visitedPages).add(activePage.id);
     setCompletedPages(nextCompleted);
     setVisitedPages(nextVisited);
-    void persistLessonProgress(activePage.id, nextVisited, nextCompleted);
+    if (!(await persistLessonProgress(activePage.id, nextVisited, nextCompleted))) setCompletedPages(previous);
   }
 
   return (
@@ -167,6 +179,8 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
           <div className="mt-8 space-y-7">{activePage.content_blocks.map((block) => <ContentBlockRenderer alreadyPassed={passedGateIds.has(block.id)} block={block} initialResponse={passedResponses[block.id]} key={block.id} onActivityPassed={(blockId) => setPassedGateIds((current) => new Set(current).add(blockId))} />)}</div>
           {isActivePageLocked ? <p className="mt-4 text-sm text-amber-700">Answer the activity above correctly to continue.</p> : !completedPages.has(activePage.id) ? <p className="mt-4 text-sm text-amber-700">Mark this page complete to continue.</p> : null}
           <button className={`mt-8 rounded-lg px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 ${completedPages.has(activePage.id) ? "bg-emerald-50 text-emerald-800" : "bg-emerald-700 text-white"}`} disabled={completedPages.has(activePage.id) || isActivePageLocked} onClick={markPageComplete} type="button">{completedPages.has(activePage.id) ? "Page completed" : "Mark page complete"}</button>
+
+          {saveError ? <p className="mt-3 text-sm text-rose-700" role="alert">{saveError}</p> : null}
 
           <nav aria-label="Lesson page navigation" className="mt-12 flex items-center justify-between border-t border-slate-200 pt-6">
             <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40" disabled={activePageIndex === 0} onClick={() => goToPage(activePageIndex - 1)} type="button">&lt;- Previous</button>

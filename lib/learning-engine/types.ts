@@ -68,6 +68,12 @@ export type AssessmentQuestion =
   | FillBlankQuestion
   | ShortResponseQuestion;
 
+type AnswerField = "explanation" | "correct_option_id" | "correct_option_ids" | "correct_answer" | "correct_order" | "accepted_answers" | "case_sensitive" | "sample_answer" | "scoring_keywords";
+type WithoutAnswers<Q> = Q extends unknown ? Omit<Q, AnswerField> : never;
+
+/** A question as the browser sees it during an assessment: no answer key. */
+export type PublicQuestion = WithoutAnswers<AssessmentQuestion>;
+
 export type QuestionResponse = string | string[] | boolean | Record<string, string> | null;
 
 export type Assessment = {
@@ -77,7 +83,7 @@ export type Assessment = {
   description: string;
   status: "published";
   passing_score: number;
-  questions: AssessmentQuestion[];
+  questions: PublicQuestion[];
   // Absent for the mock fallback (which behaves like an exam). When present,
   // "quick_review" leaves grading ungated -- see AssessmentRenderer.
   assessment_type?: "exam" | "quick_review";
@@ -89,6 +95,12 @@ export type QuestionScore = {
   earned_points: number;
   available_points: number;
 };
+
+/** A graded question. Feedback text is only sent once the viewer may see it. */
+export type QuestionResult = QuestionScore & { explanation?: string; sample_answer?: string };
+
+/** An assessment that still carries its answer key (server and mock data only). */
+export type AnswerKeyedAssessment = Omit<Assessment, "questions"> & { questions: AssessmentQuestion[] };
 
 export type Flashcard = {
   id: string;

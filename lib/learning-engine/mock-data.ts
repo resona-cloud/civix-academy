@@ -1,8 +1,8 @@
-import type { Assessment, AssessmentQuestion, CourseProgress, Flashcard, StudyLink } from "./types";
+import type { AnswerKeyedAssessment, AssessmentQuestion, CourseProgress, Flashcard, StudyLink } from "./types";
 
 const assessmentId = "71000000-0000-4000-8000-000000000001";
 
-export const mockAssessment: Assessment = {
+export const mockAssessment: AnswerKeyedAssessment = {
   id: assessmentId,
   slug: "quick-review-assessment",
   title: "Quick Review Assessment",

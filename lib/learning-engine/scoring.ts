@@ -1,10 +1,10 @@
-import type { AssessmentQuestion, QuestionResponse, QuestionScore } from "./types";
+import type { AssessmentQuestion, PublicQuestion, QuestionResponse, QuestionResult, QuestionScore } from "./types";
 
 function sameValues(left: string[], right: string[]) {
   return left.length === right.length && left.every((value) => right.includes(value));
 }
 
-export function isQuestionAnswered(question: AssessmentQuestion, response: QuestionResponse) {
+export function isQuestionAnswered(question: PublicQuestion, response: QuestionResponse) {
   if (response === null) return false;
   if (typeof response === "string") return response.trim().length > 0;
   if (typeof response === "boolean") return true;
@@ -51,4 +51,8 @@ export function scoreQuestion(question: AssessmentQuestion, response: QuestionRe
     earned_points: correct ? question.points : 0,
     available_points: question.points,
   };
+}
+
+export function withFeedback(question: AssessmentQuestion, score: QuestionScore): QuestionResult {
+  return { ...score, explanation: question.explanation, ...(question.question_type === "short_response" ? { sample_answer: question.sample_answer } : {}) };
 }

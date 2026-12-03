@@ -15,5 +15,5 @@ export default async function LearnerProfilePage({ params }: Props) {
   const allowed = hasAnyRole(user, ["admin", "zone_manager"]);
   const person = allowed ? await getPerson(personId) : null;
   if (allowed && !person) notFound();
-  return <RoleGate roles={["admin", "zone_manager"]} user={user}>{person ? <LearnerProfile person={person} /> : null}</RoleGate>;
+  return <RoleGate roles={["admin", "zone_manager"]} user={user}>{person ? <LearnerProfile canManage={hasAnyRole(user, ["admin"])} person={person} /> : null}</RoleGate>;
 }

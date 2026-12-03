@@ -3,6 +3,7 @@
 import { getMockCurrentUser } from "@/lib/auth/mock-current-user";
 import { scoreQuestion } from "@/lib/learning-engine/scoring";
 import type { AssessmentQuestion, QuestionResponse } from "@/lib/learning-engine/types";
+import { isBrowserSupabaseConfigured } from "@/lib/supabase/browser";
 import { persistenceRequest } from "./http";
 import { localId, readLocal, writeLocal } from "./local-store";
 import type { ActivityAttempt, PersistenceResult } from "./types";
@@ -21,13 +22,14 @@ export async function loadActivityAttempt(contentBlockId: string): Promise<Persi
 // in Supabase mode the server always re-derives the question from the
 // content_block row itself and never trusts anything the client sends.
 export async function recordActivityAttempt(input: { content_block_id: string; question: AssessmentQuestion; response: QuestionResponse }): Promise<PersistenceResult<ActivityAttempt>> {
-  try {
+  if (isBrowserSupabaseConfigured()) {
     const remote = await persistenceRequest<{ data: ActivityAttempt }>("/api/persistence/activity-attempts", {
       method: "POST",
       body: JSON.stringify({ content_block_id: input.content_block_id, response: input.response }),
     });
-    if (remote) return { data: remote.data, mode: "supabase" };
-  } catch { /* Fall through to local mode. */ }
+    if (!remote) throw new Error("Not signed in");
+    return { data: remote.data, mode: "supabase" };
+  }
 
   const existing = readLocal<ActivityAttempt | null>(key(input.content_block_id), null);
   const result = scoreQuestion(input.question, input.response);

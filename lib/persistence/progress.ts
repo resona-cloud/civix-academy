@@ -1,6 +1,7 @@
 "use client";
 
 import { getMockCurrentUser } from "@/lib/auth/mock-current-user";
+import { isBrowserSupabaseConfigured } from "@/lib/supabase/browser";
 import { persistenceRequest } from "./http";
 import { localId, readLocal, writeLocal } from "./local-store";
 import type { PersistenceResult, ProgressRecord, SaveProgressInput } from "./types";
@@ -16,10 +17,13 @@ export async function loadProgress(lessonId: string): Promise<PersistenceResult<
 }
 
 export async function saveProgress(input: SaveProgressInput): Promise<PersistenceResult<ProgressRecord>> {
-  try {
+  // Completion counts toward certificates, so it is never faked locally when
+  // Supabase is configured: a failed save is thrown to the caller.
+  if (isBrowserSupabaseConfigured()) {
     const remote = await persistenceRequest<{ data: ProgressRecord }>("/api/persistence/progress", { method: "POST", body: JSON.stringify(input) });
-    if (remote) return { data: remote.data, mode: "supabase" };
-  } catch { /* Fall through to local mode. */ }
+    if (!remote) throw new Error("Not signed in");
+    return { data: remote.data, mode: "supabase" };
+  }
 
   const existing = readLocal<ProgressRecord | null>(key(input.lesson_id), null);
   const now = new Date().toISOString();

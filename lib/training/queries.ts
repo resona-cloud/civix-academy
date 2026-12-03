@@ -11,6 +11,17 @@ function sortByPosition<T extends { position: number }>(items: readonly T[] | nu
   return [...(items ?? [])].sort((a, b) => a.position - b.position);
 }
 
+// Which of these courses are assigned to the viewer but not open yet. The
+// database decides (can_access_course); an error leaves the course unmarked,
+// and its content is still protected by RLS either way.
+export async function getLockedCourseIds(courseIds: string[]): Promise<Set<string>> {
+  if (!isServerSupabaseConfigured() || courseIds.length === 0) return new Set();
+  const client = await createServerSupabaseClient();
+  if (!client) return new Set();
+  const results = await Promise.all(courseIds.map(async (id) => ({ id, result: await client.rpc("can_access_course", { target_course_id: id }) })));
+  return new Set(results.filter(({ result }) => result.data === false).map(({ id }) => id));
+}
+
 export async function listPublishedCourses(): Promise<TrainingResult<CourseSummary[]>> {
   if (!isServerSupabaseConfigured()) return { data: mockCourseCatalog, source: "mock" };
 

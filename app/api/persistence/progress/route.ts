@@ -32,7 +32,7 @@ async function rollupCourseCompletion(context: NonNullable<PersistenceContext>, 
     .eq("user_id", context.user.id)
     .eq("course_id", courseId)
     .maybeSingle();
-  if (!enrollment.data || enrollment.data.status === "completed") return;
+  if (!enrollment.data || enrollment.data.status === "completed" || enrollment.data.status === "withdrawn") return;
 
   const intervalDays = (enrollment.data.courses as { initial_review_interval_days: number } | null)?.initial_review_interval_days ?? 30;
   const serviceClient = createServiceRoleSupabaseClient();

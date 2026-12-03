@@ -4,7 +4,8 @@ import { getCurrentProfile } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
+// Still on mock data and not in the nav: admin-only until it is wired to real data.
 export default async function InstructorPage() {
   const user = await getCurrentProfile();
-  return <RoleGate roles={["admin", "zone_manager"]} user={user}><InstructorConsole /></RoleGate>;
+  return <RoleGate roles={["admin"]} user={user}><InstructorConsole /></RoleGate>;
 }

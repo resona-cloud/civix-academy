@@ -1,9 +1,9 @@
 "use client";
 
-import type { AssessmentQuestion, QuestionResponse } from "@/lib/learning-engine/types";
+import type { PublicQuestion, QuestionResponse } from "@/lib/learning-engine/types";
 
 type Props = {
-  question: AssessmentQuestion;
+  question: PublicQuestion;
   response: QuestionResponse;
   onChange: (response: QuestionResponse) => void;
   disabled?: boolean;

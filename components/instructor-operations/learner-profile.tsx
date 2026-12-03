@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { AssignCourses, WithdrawButton } from "./enrollment-controls";
 import { formatWhen, stateLabel, stateStyle } from "@/lib/people/format";
 import type { LessonStatus, PersonDetail } from "@/lib/people/types";
 
 const lessonMark: Record<LessonStatus, string> = { completed: "bg-emerald-500", in_progress: "bg-sky-500", not_started: "bg-slate-300" };
 const lessonText: Record<LessonStatus, string> = { completed: "Completed", in_progress: "In progress", not_started: "Not started" };
 
-export function LearnerProfile({ person }: { person: PersonDetail }) {
+export function LearnerProfile({ person, canManage }: { person: PersonDetail; canManage: boolean }) {
   return (
     <>
       <Link className="text-sm font-medium text-sky-700" href="/people">← All people</Link>
@@ -14,6 +15,7 @@ export function LearnerProfile({ person }: { person: PersonDetail }) {
         <p className="mt-1 text-slate-300">{person.email}</p>
         <p className="mt-3 text-sm text-slate-400">Roles: {person.roles.join(", ") || "none"} · Last active: {formatWhen(person.last_active)}</p>
       </header>
+      {canManage ? <AssignCourses courses={person.assignable} personId={person.id} /> : null}
       {person.courses.length === 0 ? <p className="mt-6 text-slate-600">Not enrolled in any course.</p> : null}
       <div className="mt-6 grid gap-6">
         {person.courses.map((course) => (
@@ -23,12 +25,13 @@ export function LearnerProfile({ person }: { person: PersonDetail }) {
                 <h2 className="text-xl font-semibold">{course.course_title}</h2>
                 <p className="mt-1 text-sm text-slate-500">Enrolled {formatWhen(course.enrolled_at)} · Last active {formatWhen(course.last_active)}</p>
               </div>
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${stateStyle[course.state]}`}>{stateLabel[course.state]}</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-medium ${course.locked ? "bg-amber-100 text-amber-800" : stateStyle[course.state]}`}>{course.locked ? "Locked until Foundations is complete" : stateLabel[course.state]}</span>
             </div>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-sky-600" style={{ width: `${course.percent}%` }} /></div>
             <p className="mt-1 text-sm text-slate-600">{course.completed_lessons} of {course.total_lessons} lessons complete ({course.percent}%)</p>
             <p className="mt-3 text-sm"><span className="font-medium">{course.current_lesson?.started ? "Currently on:" : "Up next:"}</span> {course.current_lesson ? `${course.current_lesson.title} (${course.current_lesson.module_title})` : "Course finished"}</p>
             <p className="mt-1 text-sm"><span className="font-medium">Exam:</span> {course.exam.attempts.length ? course.exam.attempts.map((attempt) => `Attempt ${attempt.attempt_number}: ${attempt.score ?? "–"}${attempt.passed ? " (passed)" : ""}`).join(" · ") : "Not taken"}</p>
+            {course.certificate ? <p className="mt-1 text-sm"><span className="font-medium">Certificate:</span> <Link className="text-sky-700" href={`/certifications/${course.certificate.id}`}>{course.certificate.certificate_number}</Link>{course.certificate.status === "revoked" ? " (revoked)" : ""}</p> : null}
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {course.modules.map((module) => (
                 <div key={module.id}>
@@ -45,6 +48,7 @@ export function LearnerProfile({ person }: { person: PersonDetail }) {
                 </div>
               ))}
             </div>
+            {canManage && !course.required ? <WithdrawButton courseId={course.course_id} courseTitle={course.course_title} personId={person.id} /> : null}
           </section>
         ))}
       </div>

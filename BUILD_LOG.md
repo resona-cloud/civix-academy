@@ -271,3 +271,70 @@ Checkpoint record of completed work, for tracking builds and merge points.
     ..." text (the source has none). The 12-question review pool is small for a Quick
     Review of 7. `Courses/Sales Essentials/` references a "Resona Product Demo" course
     that does not exist yet (Lesson 5.4 says so).
+
+## 2026-12-02
+
+- Course assignment from People. Admins can assign and withdraw courses on a
+  person's page, including before that person finishes Resona Foundations; the
+  course stays locked until they do (enforced by `can_access_course()`,
+  unchanged). Withdrawal is a status change, so progress and attempts are kept;
+  Foundations can't be withdrawn. Zone managers can view but not change.
+- Migration `0022_assigned_course_visibility.sql` (**not yet applied**) lets a
+  learner read the title and description of an assigned course so Training can
+  show it as locked. Modules, lessons, assessments and glossary terms stay gated.
+- Verified: `tsc --noEmit` and `next build` clean. The policy and RLS were run
+  against the live database in a forced-rollback transaction (admin can assign,
+  learner can't self-assign, unfinished learner sees the course row but no
+  content, finished learner gets access, withdrawn course is hidden).
+  **Not verified**: the new screens and server actions in a browser.
+- Restricted `/instructor`, `/reports`, `/reviews` and `/reviews/[submissionId]`
+  to admins. They still run on mock data and were visible to zone managers.
+  `/people` is unchanged (live data, admins and zone managers).
+
+## 2026-12-03
+
+- `/reports` now runs on live data (admin-only, added to the nav): totals,
+  a per-course table (enrolled, completed, in progress, not started, locked,
+  average progress, exam results) and follow-up lists (stalled 14+ days,
+  lessons finished but exam not passed, open but not started). Locked and
+  inactive-account enrollments are left out of follow-ups.
+- People and Reports now read `user_progress` and `assessment_attempts` in
+  pages; one request is capped by Supabase, which would have undercounted.
+- Verified: `tsc --noEmit` and `next build` clean; report calculations checked
+  with a throwaway script on made-up records. **Not verified**: the page in a
+  signed-in browser.
+- Certifications now run on live data and are in the nav for everyone. One
+  certificate per course: every lesson complete plus a passing exam attempt
+  (80%), no expiry. `/certifications` shows the signed-in user's standing and
+  `/certifications/[certificateId]` a certificate; admins also see certificate
+  numbers on People. Replaced the mock certification pages and components.
+- Migration `0023_course_certificates.sql` (**not yet applied**): the database
+  issues certificates from triggers on progress and exam attempts, backfills
+  anyone who already qualifies, and leaves revoked certificates alone.
+- Fixed exam grading: exams are now scored against every question, not only the
+  ids the browser sent.
+- Known limits: a learner can still write their own `user_progress` rows
+  directly, and exam answers are sent to the browser, so certificates aren't
+  tamper-proof.
+- Verified: `tsc --noEmit` and `next build` clean; `0023` tested against a stub
+  schema in PGlite. **Not verified**: against the live database or in a
+  signed-in browser.
+- Security hardening.
+  - `0024_security_hardening.sql` (**not yet applied**): signed-out callers lose
+    execute on the SECURITY DEFINER functions; a trigger rejects a learner
+    marking a lesson complete unless the course is open to them and every gating
+    activity has a server-graded pass; completed lessons can't revert.
+    Completions that already exist are kept, including 24 from before
+    2026-08-26 that lack recorded passes.
+  - Exam answer keys no longer reach the browser. Questions are read and graded
+    server-side; explanations are sent only after the exam is passed.
+    `0025_hide_exam_answers.sql` removes learners' direct read of
+    `assessment_questions` and must be applied **after** the code is deployed.
+  - Graded answers, lesson progress and exams no longer fall back to local
+    storage when Supabase is configured; a failed save is shown to the user.
+  - Verified: `tsc --noEmit` and `next build` clean; `0024`/`0025` tested
+    against a stub schema in PGlite. **Not verified**: live database or a
+    signed-in browser.
+  - Open: leaked-password protection (dashboard setting); lesson activity
+    answers are still sent to the browser; exam retakes are unlimited and show
+    which questions were wrong.

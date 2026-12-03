@@ -44,7 +44,7 @@ export function PeopleDirectory({ people }: { people: PersonSummary[] }) {
                     <>
                       <td className="px-4 py-3">
                         <p className="font-medium">{course.course_title}</p>
-                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${stateStyle[course.state]}`}>{stateLabel[course.state]}</span>
+                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${course.locked ? "bg-amber-100 text-amber-800" : stateStyle[course.state]}`}>{course.locked ? "Locked" : stateLabel[course.state]}</span>
                       </td>
                       <td className="px-4 py-3">
                         <div className="h-2 w-36 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-sky-600" style={{ width: `${course.percent}%` }} /></div>

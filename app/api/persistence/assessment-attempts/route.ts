@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mapAssessmentQuestionRow } from "@/lib/study-center/queries";
-import { scoreQuestion } from "@/lib/learning-engine/scoring";
+import { scoreQuestion, withFeedback } from "@/lib/learning-engine/scoring";
 import type { QuestionResponse } from "@/lib/learning-engine/types";
 import { getPersistenceContext } from "@/lib/persistence/server-auth";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/service-role";
@@ -55,14 +55,20 @@ export async function POST(request: NextRequest) {
     poolAssessmentId = examAssessment.data.id;
   }
 
-  // Grading happens here, server-side, from questions re-fetched by id --
-  // the client only ever echoes which question ids it answered (so scoring
-  // matches what was actually displayed), never their content or correctness.
-  const questionsResult = await context.client
+  // Grading happens here, server-side, from questions re-fetched from the
+  // database -- the client never supplies their content or correctness.
+  // An exam is always graded against its full question set, whatever the client
+  // sends: an omitted question scores zero. Only quick reviews, which are
+  // sampled and ungated, are graded on the ids that were shown.
+  // Learners have no read access to question rows (they hold the answer key),
+  // so this uses the service role, after the access check above.
+  const serviceClient = createServiceRoleSupabaseClient();
+  if (!serviceClient) return NextResponse.json({ error: "Grading is not configured" }, { status: 503 });
+  const pool = serviceClient
     .from("assessment_questions")
     .select("id, assessment_id, question_type, prompt, explanation, points, position, data")
-    .eq("assessment_id", poolAssessmentId)
-    .in("id", input.question_ids);
+    .eq("assessment_id", poolAssessmentId);
+  const questionsResult = await (assessment.data.assessment_type === "exam" ? pool : pool.in("id", input.question_ids));
   if (questionsResult.error || !questionsResult.data || questionsResult.data.length === 0) {
     return NextResponse.json({ error: "Questions not found" }, { status: 400 });
   }
@@ -89,8 +95,6 @@ export async function POST(request: NextRequest) {
   // score/passed/submitted_at forced null -- a client can never self-report
   // a result. The authoritative graded row is written with the service-role
   // client, using only the server-computed result above.
-  const serviceClient = createServiceRoleSupabaseClient();
-  if (!serviceClient) return NextResponse.json({ error: "Grading is not configured" }, { status: 503 });
 
   const { data, error } = await serviceClient
     .from("assessment_attempts")
@@ -118,5 +122,20 @@ export async function POST(request: NextRequest) {
     await serviceClient.from("enrollments").update({ next_quick_review_due_at: dueAt }).eq("user_id", context.user.id).eq("course_id", assessment.data.course_id);
   }
 
-  return NextResponse.json({ data });
+  // Explanations give the answers away, and quick reviews draw from the exam's
+  // questions, so they are only sent to someone who has passed the exam.
+  const passedExam = await context.client
+    .from("assessment_attempts")
+    .select("id")
+    .eq("user_id", context.user.id)
+    .eq("assessment_id", poolAssessmentId)
+    .eq("passed", true)
+    .limit(1);
+  const reveal = Boolean(passedExam.data?.length);
+  const feedback = results.map((result, index) => {
+    const question = questions[index];
+    return reveal && question ? withFeedback(question, result) : result;
+  });
+
+  return NextResponse.json({ data, results: feedback });
 }

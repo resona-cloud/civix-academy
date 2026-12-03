@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
-import { getCourseDetail, getLessonProgressStatuses } from "@/lib/training/queries";
+import { getCourseDetail, getLessonProgressStatuses, getLockedCourseIds } from "@/lib/training/queries";
 
 type Props = { params: Promise<{ courseId: string }> };
 
@@ -11,6 +11,18 @@ export default async function CourseDetailPage({ params }: Props) {
   if (!data) notFound();
 
   const { course, modules } = data;
+
+  if ((await getLockedCourseIds([course.id])).has(course.id)) {
+    return (
+      <>
+        <PageHeader title={course.title} description={course.description} />
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-6">
+          <p className="text-sm font-semibold text-amber-900">This course is assigned to you and opens once Resona Foundations is complete.</p>
+          <Link className="mt-3 inline-block text-sm font-semibold text-sky-700" href="/training">Back to Training</Link>
+        </section>
+      </>
+    );
+  }
 
   // Sequential lock: lesson N requires lesson N-1 (in course-wide module ->
   // lesson order) to be completed. Mock mode has no real progress tracking

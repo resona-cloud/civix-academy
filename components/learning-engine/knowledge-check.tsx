@@ -21,6 +21,9 @@ export function KnowledgeCheck({ question, contentBlockId, gatesProgress, alread
     alreadyPassed ? { question_id: question.id, correct: true, earned_points: question.points, available_points: question.points } : null,
   );
 
+  const [error, setError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+
   // alreadyPassed/initialResponse arrive from an async hydration effect one level up,
   // which resolves after this component's first mount -- the useState initializers above
   // only run once, so this syncs the restored answer in once the real data lands.
@@ -34,10 +37,20 @@ export function KnowledgeCheck({ question, contentBlockId, gatesProgress, alread
 
   async function checkAnswer() {
     const scored = scoreQuestion(question, response);
-    setResult(scored);
+    setError(null);
+    // A gating answer only counts once the server has recorded it.
     if (gatesProgress && contentBlockId) {
-      await recordActivityAttempt({ content_block_id: contentBlockId, question, response });
+      setChecking(true);
+      try {
+        await recordActivityAttempt({ content_block_id: contentBlockId, question, response });
+      } catch {
+        setError("Your answer couldn't be saved. Check your connection and try again.");
+        return;
+      } finally {
+        setChecking(false);
+      }
     }
+    setResult(scored);
     if (scored.correct) onPassed?.();
   }
 
@@ -46,7 +59,8 @@ export function KnowledgeCheck({ question, contentBlockId, gatesProgress, alread
       <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">Knowledge check</p>
       <h2 className="mt-2 font-semibold">{question.prompt}</h2>
       <div className="mt-4"><QuestionRenderer disabled={result !== null} onChange={setResponse} question={question} response={response} /></div>
-      {result ? <div className={`mt-4 rounded-lg border p-4 ${result.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-900"}`}><p className="font-semibold">{result.correct ? "Correct" : "Incorrect"} - {result.earned_points}/{result.available_points} point{result.available_points === 1 ? "" : "s"}</p><p className="mt-1 text-sm leading-6">{question.explanation}</p>{!result.correct ? <button className="mt-3 text-sm font-semibold underline" onClick={() => { setResponse(null); setResult(null); }} type="button">Try again</button> : null}</div> : <button className="mt-4 rounded-lg bg-violet-700 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40" disabled={!isQuestionAnswered(question, response)} onClick={() => void checkAnswer()} type="button">Check answer</button>}
+      {result ? <div className={`mt-4 rounded-lg border p-4 ${result.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-900"}`}><p className="font-semibold">{result.correct ? "Correct" : "Incorrect"} - {result.earned_points}/{result.available_points} point{result.available_points === 1 ? "" : "s"}</p><p className="mt-1 text-sm leading-6">{question.explanation}</p>{!result.correct ? <button className="mt-3 text-sm font-semibold underline" onClick={() => { setResponse(null); setResult(null); }} type="button">Try again</button> : null}</div> : <button className="mt-4 rounded-lg bg-violet-700 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40" disabled={checking || !isQuestionAnswered(question, response)} onClick={() => void checkAnswer()} type="button">Check answer</button>}
+      {error ? <p className="mt-3 text-sm text-rose-700" role="alert">{error}</p> : null}
     </section>
   );
 }
