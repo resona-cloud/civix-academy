@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { CurrentAppUser } from "@/lib/auth/types";
 
 // Only sections backed by live data are listed. Overview,
-// Labs, Reviews, Admin and Settings still run on mock data or
+// Labs, Reviews and Admin still run on mock data or
 // placeholders, so they stay out of the nav until they are wired up.
 const navigation = [
   ["Training", "/training"],
@@ -11,6 +11,7 @@ const navigation = [
   ["Certifications", "/certifications"],
   ["Fieldbook", "/reference"],
 ] as const;
+const accountNavigation = [["Settings", "/settings"]] as const;
 
 // People shows other learners' progress, so it is limited to the roles allowed to see it.
 const managerNavigation = [["People", "/people"], ["Instructor", "/instructor"]] as const;
@@ -39,6 +40,7 @@ export function AppShell({ children, currentUser }: { children: ReactNode; curre
             ...navigation,
             ...(currentUser.roles.some((role) => role === "admin" || role === "zone_manager") ? managerNavigation : []),
             ...(currentUser.roles.includes("admin") ? adminNavigation : []),
+            ...accountNavigation,
           ].map(([label, href]) => (
             <Link className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white" href={href} key={href}>
               {label}

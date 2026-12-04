@@ -370,3 +370,11 @@ Checkpoint record of completed work, for tracking builds and merge points.
   - Verified: `tsc --noEmit` and `next build` clean; `0028` policies tested
     against a stub schema in PGlite. **Not verified**: live database or a
     signed-in browser.
+- Settings now works and is in the nav for everyone: change display name and
+  password (current password required). Admins can add people (no email sent),
+  set a temporary password, and turn sign-in off or on for non-admin accounts.
+  Uses the service role key server-side; no migration needed.
+  - Turning sign-in off blocks new sign-ins and token refresh; a session that is
+    already open can last until its token expires (about an hour by default).
+  - Verified: `tsc --noEmit` and `next build` clean. **Not verified**: against
+    live Supabase Auth or in a signed-in browser.
