@@ -66,3 +66,20 @@ export async function withdrawCourse(_state: EnrollmentActionState, formData: Fo
   refresh(personId);
   return { error: null };
 }
+
+export async function setZoneManager(_state: EnrollmentActionState, formData: FormData): Promise<EnrollmentActionState> {
+  const user = await getCurrentProfile();
+  if (!user || !hasRole(user, "admin")) return { error: "Only an administrator can change zone manager access." };
+  const client = await createServerSupabaseClient();
+  const personId = formData.get("person_id");
+  if (!client || typeof personId !== "string") return { error: "Couldn't update access." };
+
+  const { error } = formData.get("enabled") === "true"
+    ? await client.from("profile_roles").upsert({ user_id: personId, role: "zone_manager", granted_by: user.id }, { onConflict: "user_id,role", ignoreDuplicates: true })
+    : await client.from("profile_roles").delete().eq("user_id", personId).eq("role", "zone_manager");
+  if (error) return { error: "Couldn't update access. Try again." };
+
+  refresh(personId);
+  revalidatePath("/instructor");
+  return { error: null };
+}

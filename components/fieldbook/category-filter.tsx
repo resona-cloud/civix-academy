@@ -1,15 +1,11 @@
-import type { FieldbookCategory } from "@/lib/fieldbook/types";
-
-type CategorySelection = "All" | FieldbookCategory;
-
 type Props = {
-  categories: readonly FieldbookCategory[];
-  selected: CategorySelection;
-  onSelect: (category: CategorySelection) => void;
+  categories: readonly string[];
+  selected: string;
+  onSelect: (category: string) => void;
 };
 
 export function CategoryFilter({ categories, selected, onSelect }: Props) {
-  const options: readonly CategorySelection[] = ["All", ...categories];
+  const options: readonly string[] = ["All", ...categories];
 
   return (
     <div aria-label="Filter Fieldbook articles by category" className="flex flex-wrap gap-2" role="group">

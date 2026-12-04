@@ -2,17 +2,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CurrentAppUser } from "@/lib/auth/types";
 
-// Only sections backed by live data are listed. Overview, Fieldbook,
-// Labs, Instructor, Reviews, Admin and Settings still run on mock data or
+// Only sections backed by live data are listed. Overview,
+// Labs, Reviews, Admin and Settings still run on mock data or
 // placeholders, so they stay out of the nav until they are wired up.
 const navigation = [
   ["Training", "/training"],
   ["Study Center", "/study"],
   ["Certifications", "/certifications"],
+  ["Fieldbook", "/reference"],
 ] as const;
 
 // People shows other learners' progress, so it is limited to the roles allowed to see it.
-const managerNavigation = [["People", "/people"]] as const;
+const managerNavigation = [["People", "/people"], ["Instructor", "/instructor"]] as const;
 const adminNavigation = [["Reports", "/reports"]] as const;
 
 function initialsFor(displayName: string | undefined) {

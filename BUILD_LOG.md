@@ -345,3 +345,28 @@ Checkpoint record of completed work, for tracking builds and merge points.
   same questions.
   - Verified: `tsc --noEmit` and `next build` clean; the allowance calculation
     and `0026` tested locally. **Not verified**: signed-in browser.
+- Fieldbook now runs on live data and is in the nav for everyone: search,
+  category filter, saved bookmarks and notes, and the glossary terms the viewer
+  can already access. Admins see drafts and publish or unpublish from the
+  article page. Mock Fieldbook data removed.
+- `0027_fieldbook_draft_articles.sql` (**not yet applied**) seeds six articles
+  as drafts, condensed from the revised Procurement Foundations and Sales
+  Essentials modules. Needs human review before publishing, in particular the
+  unverified contract-type definitions and the Resona rules article. Published
+  articles are readable by every signed-in user, regardless of course access.
+  - Verified: `tsc --noEmit` and `next build` clean; seed tested locally.
+    **Not verified**: live database or a signed-in browser.
+- Instructor page now runs on live data and is in the nav for admins and zone
+  managers: cohorts (create, archive, add and remove members), per-learner
+  progress, follow-ups, recent exam attempts and open flags. Flags are added from
+  a person's page. Admins grant zone manager access there too. Mock console
+  removed.
+- `0028_cohort_leadership.sql` (**not yet applied**) lets zone managers read
+  their assigned learners' progress, exam attempts, certificates and roles
+  (previously only names, enrollments and flags), and ends that access when a
+  cohort is archived. Apply it before granting anyone zone manager access.
+  - Zone managers bypass the Foundations lock on published courses
+    (`can_access_course`). Flagged learners can read their own flags.
+  - Verified: `tsc --noEmit` and `next build` clean; `0028` policies tested
+    against a stub schema in PGlite. **Not verified**: live database or a
+    signed-in browser.

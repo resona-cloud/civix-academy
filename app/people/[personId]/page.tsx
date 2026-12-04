@@ -4,6 +4,7 @@ import { RoleGate } from "@/components/auth/role-gate";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { hasAnyRole } from "@/lib/auth/guards";
 import { getPerson } from "@/lib/people/queries";
+import { listOpenFlags } from "@/lib/cohorts/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -15,5 +16,7 @@ export default async function LearnerProfilePage({ params }: Props) {
   const allowed = hasAnyRole(user, ["admin", "zone_manager"]);
   const person = allowed ? await getPerson(personId) : null;
   if (allowed && !person) notFound();
-  return <RoleGate roles={["admin", "zone_manager"]} user={user}>{person ? <LearnerProfile canManage={hasAnyRole(user, ["admin"])} person={person} /> : null}</RoleGate>;
+  const isSelf = person?.id === user?.id;
+  const flags = person && !isSelf ? await listOpenFlags(person.id) : [];
+  return <RoleGate roles={["admin", "zone_manager"]} user={user}>{person ? <LearnerProfile canManage={hasAnyRole(user, ["admin"])} flags={flags} isSelf={isSelf} person={person} /> : null}</RoleGate>;
 }

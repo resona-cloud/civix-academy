@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { AssignCourses, WithdrawButton } from "./enrollment-controls";
+import { AssignCourses, WithdrawButton, ZoneManagerAccess } from "./enrollment-controls";
+import { FlagForm } from "./cohort-forms";
+import { FlagList } from "./flag-list";
+import type { Flag } from "@/lib/cohorts/types";
 import { formatWhen, stateLabel, stateStyle } from "@/lib/people/format";
 import type { LessonStatus, PersonDetail } from "@/lib/people/types";
 
 const lessonMark: Record<LessonStatus, string> = { completed: "bg-emerald-500", in_progress: "bg-sky-500", not_started: "bg-slate-300" };
 const lessonText: Record<LessonStatus, string> = { completed: "Completed", in_progress: "In progress", not_started: "Not started" };
 
-export function LearnerProfile({ person, canManage }: { person: PersonDetail; canManage: boolean }) {
+export function LearnerProfile({ person, canManage, isSelf, flags }: { person: PersonDetail; canManage: boolean; isSelf: boolean; flags: Omit<Flag, "learner_name">[] }) {
   return (
     <>
       <Link className="text-sm font-medium text-sky-700" href="/people">← All people</Link>
@@ -15,7 +18,15 @@ export function LearnerProfile({ person, canManage }: { person: PersonDetail; ca
         <p className="mt-1 text-slate-300">{person.email}</p>
         <p className="mt-3 text-sm text-slate-400">Roles: {person.roles.join(", ") || "none"} · Last active: {formatWhen(person.last_active)}</p>
       </header>
+      {isSelf ? null : (
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-semibold">Flags</h2>
+          {flags.length === 0 ? <p className="mt-1 text-sm text-slate-500">No open flags.</p> : <FlagList flags={flags} />}
+          <FlagForm learnerId={person.id} />
+        </section>
+      )}
       {canManage ? <AssignCourses courses={person.assignable} personId={person.id} /> : null}
+      {canManage && !person.roles.includes("admin") ? <ZoneManagerAccess enabled={person.roles.includes("zone_manager")} name={person.display_name} personId={person.id} /> : null}
       {person.courses.length === 0 ? <p className="mt-6 text-slate-600">Not enrolled in any course.</p> : null}
       <div className="mt-6 grid gap-6">
         {person.courses.map((course) => (

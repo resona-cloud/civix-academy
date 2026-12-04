@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { FieldbookArticle } from "@/lib/fieldbook/types";
+import type { FieldbookArticle, FieldbookArticleSummary } from "@/lib/fieldbook/types";
 import { loadBookmark, toggleBookmark as persistBookmark } from "@/lib/persistence/bookmarks";
 import { deleteNote, loadNotes, saveNote } from "@/lib/persistence/notes";
 import type { PersistenceMode } from "@/lib/persistence/types";
 import { ArticleCard } from "./article-card";
 import { FieldbookContentBlockRenderer } from "./content-block-renderer";
+import { PublishControl } from "./publish-control";
 
 type Props = {
   article: FieldbookArticle;
-  relatedArticles: FieldbookArticle[];
+  relatedArticles: FieldbookArticleSummary[];
+  canPublish: boolean;
 };
 
-export function FieldbookArticleDetail({ article, relatedArticles }: Props) {
+export function FieldbookArticleDetail({ article, relatedArticles, canPublish }: Props) {
   const [bookmarks, setBookmarks] = useState<Set<string>>(() => new Set());
   const [note, setNote] = useState("");
   const [noteId, setNoteId] = useState<string | undefined>();
@@ -64,6 +66,7 @@ export function FieldbookArticleDetail({ article, relatedArticles }: Props) {
   return (
     <>
       <Link className="text-sm font-medium text-sky-700" href="/reference">&lt;- Back to Fieldbook</Link>
+      {canPublish ? <PublishControl articleId={article.id} status={article.status} /> : null}
       <article className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <header className="border-b border-slate-200 bg-slate-50 px-6 py-8 sm:px-10">
           <div className="flex flex-wrap items-start justify-between gap-5">

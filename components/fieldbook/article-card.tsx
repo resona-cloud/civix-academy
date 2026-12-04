@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import type { FieldbookArticle } from "@/lib/fieldbook/types";
+import type { FieldbookArticleSummary } from "@/lib/fieldbook/types";
 
 type Props = {
-  article: FieldbookArticle;
+  article: FieldbookArticleSummary;
   bookmarked: boolean;
   onToggleBookmark: (articleId: string) => void;
 };
@@ -13,7 +13,7 @@ export function ArticleCard({ article, bookmarked, onToggleBookmark }: Props) {
   return (
     <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-4">
-        <span className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700">{article.category}</span>
+        <span className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700">{article.category}{article.status === "draft" ? " · Draft" : ""}</span>
         <button aria-label={`${bookmarked ? "Remove" : "Add"} bookmark for ${article.title}`} aria-pressed={bookmarked} className={`rounded-md border px-2.5 py-1 text-xs font-medium ${bookmarked ? "border-amber-300 bg-amber-50 text-amber-800" : "border-slate-200 text-slate-500 hover:bg-slate-50"}`} onClick={() => onToggleBookmark(article.id)} type="button">
           {bookmarked ? "Saved" : "Bookmark"}
         </button>
