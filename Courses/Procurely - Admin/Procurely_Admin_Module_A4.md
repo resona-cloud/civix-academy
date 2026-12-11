@@ -61,9 +61,9 @@ A color shows how recently the client was active: green within 7 days, amber wit
 
 **Agent Signup.** Use it when you sign a customer up on a call.
 
-1. Enter the company name, contact name and email, which are required. Optional fields are the primary index code and type (NAICS by default), primary service keyword, county, state, set-aside status, years in business and a promo code.
+1. Enter the company name, contact name and email, which are required. Optional fields are the primary index code and type (NAICS by default), primary service keyword, county, state, set-aside status, years in business.
 2. The account is created on the plan you choose, and Agents can choose Free, Scout or Agent. A Team account needs a Zone Leader or Superadmin, and the panel defaults to Agent.
-3. The new company is marked pending activation and trialing, with a trial end date 30 days out, or the promo code's trial length if you entered a valid, unexpired code that still has uses left.
+3. The new company is marked pending activation and trialing, with a trial end date 30 days out.
 4. An invite email goes to the contact, who sets a password and accepts the Terms. The account is credited to you, which gives you access.
 5. The index code and service keyword are saved to the company profile.
 6. Resend invite is on the Mirror. Confirm that it actually sends by asking the customer to check, because an older note says a resend may create a link without emailing it. If the customer never receives it, tell a Zone Leader.
@@ -116,21 +116,13 @@ Forward moves go one stage at a time, and the message reads "Move through each s
 
 **Discovery Call Review.** Log one for every discovery call with Call Focus, Scheduled, Attended, Outcome (Qualified, Won, Lost or Needs Follow-Up), Loss Reason if lost, Needs Identified, Objections Raised, Pricing Discussed, Next Steps and Notes. The outcome moves the prospect's stage for you, and reviews are kept with the prospect and deleted with it.
 
-**Plan value and promo codes.** The board shows a Plan Value from the plan, seats and any promo code, using the published monthly prices of Scout $29, Agent $149 and Team $199 plus $99 per seat over two. Promo codes apply to Agent and Team only.
-
-| Code | Discount |
-|---|---|
-| FOUNDING | 50 percent off for 12 months |
-| SPRING and FALL | 20 percent off for 3 months |
-| BFCM and NEWYEAR | 15 percent off for 1 month |
-
-Seasonal codes switch on and off by date automatically, so check that a code is live before you mention it, and do not offer any discount other than the listed codes without the Business Owner (Joseph).
+**Plan value.** The board shows a Plan Value from the plan and seats, using the published monthly prices of Scout $29, Agent $149 and Team $199 plus $99 per seat over two. Do not offer any discount, special price or special term. Anything beyond the published plans goes to the Business Owner (Joseph).
 
 **Follow-up.** Each prospect has next actions with due dates, and the Priority and Due views surface who to work first. A demand-fit score, computed by a scoring job rather than set by hand, helps rank prospects. A tracked link attached to a prospect logs when the prospect opens it.
 
 **Do not contact, archive and return to pool.** Use Do not contact whenever someone asks to stop. The prospect can no longer be revealed or re-added, and a hashed suppression is kept so that a later import does not bring them back, and you may also erase their details on request. Archive retires a prospect from the board and Unarchive restores it, and Return to Lead Pool gives an unworked prospect back.
 
-**The Weekly Scorecard.** Weeks run Monday to Sunday in Eastern time. For each person it counts prospects worked (contacts revealed), conversations, demos (discovery calls attended) and closes with the value won. The weekly targets are 15 contacts and 2 conversations, and a number turns green once the target is met and amber past halfway. The scorecard shows your own work, so it is a mirror for you rather than a league table.
+**The Weekly Scorecard.** Weeks run Monday to Sunday in Eastern time. For each person it counts prospects worked (contacts revealed), conversations, demos (discovery calls attended) and closes with the value won. The scorecard shows your own work, so it is a mirror for you rather than a league table.
 
 **Sales Resources.** Message templates are numbered touches with a body and merge fields such as the contact's name. A template made by a Zone Leader or Superadmin is shared with the team, while one made by an Agent is personal. Assets are uploaded PDF, Word, PowerPoint or image files with a title and a note on when to use them. A sales asset may never claim a certification, audit or penetration test that Procurely does not have, because Procurely has no SOC 2 report and no outside penetration test.
 

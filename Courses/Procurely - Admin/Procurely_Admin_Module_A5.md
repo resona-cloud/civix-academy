@@ -110,7 +110,7 @@ You can filter the list by status, and unassigned items are flagged.
 
 Every status change is recorded with who and when, and attribution is always the signed-in staff member.
 
-**The one-time fee.** Agent-assisted submission has a one-time fee, separate from the customer's subscription. The product does not charge it. The customer is emailed the fee details, a representative contacts them and settles payment directly, and no work begins until it is settled. The product enforces that last point. A box on the submission records three things.
+**The one-time fee.** Agent-assisted submission has a one-time fee, separate from the customer's subscription. The product does not charge it. The customer is emailed the fee details, the Business Owner (Joseph) handles the amount and payment, and no work begins until it is settled. The product enforces that last point. A box on the submission records three things.
 
 | Field | What it holds |
 |---|---|
@@ -118,9 +118,9 @@ Every status change is recorded with who and when, and attribution is always the
 | Amount | The amount that was agreed |
 | Fee note | How it was paid, who agreed, or why it was waived; staff only, never shown to the customer |
 
-Until the status is Paid or Waived, a submission can be assigned but cannot move to In Progress, Submitted or Complete, and saving such a change shows a message that the fee has not been settled and must be recorded as Paid or waived by a Zone Leader before work starts. Any staff member who works the submission can mark it Paid, but only a Zone Leader or Superadmin can mark it Waived, because waiving is a business decision, and the record keeps who changed it and when.
+Until the status is Paid or Waived, a submission can be assigned but cannot move to In Progress, Submitted or Complete, and saving such a change shows a message that the fee has not been settled and must be recorded as Paid or waived by a Zone Leader before work starts. Any staff member who works the submission can mark it Paid once the Business Owner has confirmed that the fee was settled, but only a Zone Leader or Superadmin can mark it Waived, because waiving is a business decision, and the record keeps who changed it and when.
 
-**The process for the assigned Agent.** First call the customer to confirm the fee and what it covers. Then settle payment in the way the Business Owner (Joseph) has authorized, mark the status Paid, enter the amount and note how it was paid. Only then move the submission to In Progress. If the Business Owner agrees to waive the fee, a Zone Leader sets Waived with the reason in the note.
+**The process for the assigned Agent.** Do not discuss the amount or payment with the customer; send those questions to the Business Owner (Joseph). When the Business Owner confirms the fee was settled, mark the status Paid, enter the amount and note who confirmed it. Only then move the submission to In Progress. If the Business Owner agrees to waive the fee, a Zone Leader sets Waived with the reason in the note.
 
 **Rules.**
 - A person reviews the proposal before it is filed, because the AI draft is not final.
@@ -134,7 +134,7 @@ Until the status is Paid or Waived, a submission can be assigned but cannot move
 
 > **Takeaway:** A submission cannot start work until its fee is recorded as Paid or Waived, only a Zone Leader or Superadmin can waive it, and the customer's sent copy never changes when an agent edits.
 
-> **When you're working in the panel:** Read the close date on every new submission before you do anything else. A fee conversation that runs three days on a four-day deadline is a problem you can see on day one.
+> **When you're working in the panel:** Read the close date on every new submission before you do anything else. A fee that is still unsettled three days before a four-day deadline is a problem you can see on day one, so tell the Business Owner (Joseph) early.
 
 ---
 
@@ -218,10 +218,10 @@ B. The source is a duplicate
 C. The source is hidden from Agents
 D. The source's check is overdue under its cadence
 
-**5.** Who collects the one-time agent fee, and when can work begin?
+**5.** Who handles the one-time agent fee, and when can work begin?
 A. The product charges it automatically at submission
 B. The customer pays it to the agency
-C. A representative settles it directly with the customer, and work begins only after it is settled
+C. The Business Owner handles it, and work begins only after it is settled
 D. Work begins at once and the fee is settled later
 
 **6.** What happens to the customer's copy of a proposal when an agent edits it?

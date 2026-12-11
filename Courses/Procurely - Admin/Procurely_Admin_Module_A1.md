@@ -24,7 +24,7 @@ Procurely staff work in the staff panel, which sits at /admin and carries an ADM
 |---|---|---|
 | Operator | operator | Works the intake queue and never sees sales |
 | Agent | rep | Sales and account work for their own zone or the accounts they signed up |
-| Zone Leader | admin | Everything an Agent does for all accounts, plus promo codes and the Alliance reports inbox |
+| Zone Leader | admin | Everything an Agent does for all accounts, plus the Alliance reports inbox |
 | Superadmin | superadmin | Everything, including staff roles, API keys and platform analytics |
 
 "Agent" on screen is the role that Resona's other courses call a Rep, and it is also the name of the $149 customer plan, so say "Agent plan" for the plan and "sales agent" or "Rep" when you mean the person. Resona's published job titles of Zone Leader, Rep and Operator map onto the three roles most staff hold, and the Superadmin role belongs to the Business Owner (Joseph) and a very small number of other people. Roles are granted for what a person needs, never for the highest level available.
@@ -117,11 +117,11 @@ After that, each sign-in asks for the current code after the password, and a wro
 - **Roles.** Ask for the role you need and no higher.
 - **Leaving.** When someone leaves or an account is taken over, access ends immediately and their logged actions are reviewed.
 
-At the end of this course every staff member signs an acknowledgment of these rules, because Resona's access policy asks for one from everyone.
+Resona may ask you to confirm in writing that you have read and understood these rules, and you should review them whenever they change.
 
 > **Retrieval practice:** Close the lesson and write the seven rules from memory in one sentence each, then check the ones you missed.
 
-> **Takeaway:** Every staff member opens customer accounts only for a customer's benefit, logs opt-outs the same day, contacts prospects by call and email only, never claims certifications Procurely does not hold, and signs in with a second factor.
+> **Takeaway:** Every staff member opens customer accounts only for a customer's benefit, logs opt-outs the same day, contacts prospects by call and email only, never claims certifications Procurely does not hold, and uses second-factor sign-in wherever it is required.
 
 > **When you're working in the panel:** If you are unsure whether opening an account is justified, ask yourself what you would tell the customer the reason was, because the log will record the access and a Zone Leader may ask.
 
@@ -143,7 +143,7 @@ Customers file tickets from Get Support or from a chat, and staff work them unde
 
 Staff can also create an internal ticket on a customer's behalf, where priority, due date and source can be set, which is useful when a customer raises an issue on a call.
 
-**The response promise.** The product tells customers that the team replies "in under 48 hours of receiving it," so work the queue with that in mind.
+**What customers are told.** The product tells customers that the team replies to a ticket "in under 48 hours of receiving it." That is wording the customer sees, not a promise you make or a deadline you set, so work the queue steadily and send anything that needs a decision to a Zone Leader.
 
 **What you must never do.**
 - **Never give a customer an email address or phone number** as the way to reach support. The route is a ticket.

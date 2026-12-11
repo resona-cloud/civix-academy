@@ -83,7 +83,7 @@ The notification box shows on every plan even though the digest itself is sent o
 | Agent | $149 | $1,490 |
 | Team | $199 (2 seats) plus $99 per extra seat | $1,990 plus $990 per extra seat |
 
-Annual is ten times the monthly price, described as "two months free," but the annual option appears only when all three annual prices are set up on the payment side, so a customer who cannot see the toggle has met that limit rather than a fault. A customer starts a paid plan through Stripe Checkout, where Agent and Team accept promotion codes and Scout does not. An existing subscriber changes plan or cancels through the Stripe customer portal button on Billing, and moving to Free means cancelling there. Team seats are set on Billing with Update seats, within 2 to 50, and Alliance commit bundles are bought on the Alliance page.
+Annual is ten times the monthly price, described as "two months free," but the annual option appears only when all three annual prices are set up on the payment side, so a customer who cannot see the toggle has met that limit rather than a fault. A customer starts a paid plan through Stripe Checkout. An existing subscriber changes plan or cancels through the Stripe customer portal button on Billing, and moving to Free means cancelling there. Team seats are set on Billing with Update seats, within 2 to 50, and Alliance commit bundles are bought on the Alliance page.
 
 **When payment goes wrong.** If a payment is past due, the customer keeps the paid plan while Stripe retries the card, which is the grace period. If the subscription is unpaid, canceled or expired, the account returns to Free, with seats back to 1 and viewer seats to 0. The billing system always re-reads the live subscription, so a late event cannot undo a cancellation, and a duplicate subscription cancelling does not downgrade an account while another is still live. After a downgrade, the Free limit of 3 active entries applies to new additions, and Alliance and the later stages are blocked for moves; whether existing entries are removed is unconfirmed, so do not promise either way.
 
@@ -291,7 +291,7 @@ C. 7
 D. Unlimited
 
 **6.** Which statement about the agent-submission fee is correct?
-A. It is separate from the plan, a representative settles it directly, and no work begins until it is settled
+A. It is separate from the plan, the Business Owner handles it, and no work begins until it is settled
 B. It is included in every paid plan
 C. The product charges it automatically
 D. An agent may waive it on request

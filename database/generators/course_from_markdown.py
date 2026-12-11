@@ -42,6 +42,90 @@ def table_rows(lines):
             out.append(". ".join(p.rstrip(".") for p in parts if p))
     return [o if o.endswith((".", "?", "!", '"')) else o for o in out]
 
+FORMAT = ""
+
+
+def convert_procurely(text):
+    """Procurely staff-course drafts -> the House format the parser reads.
+    Differences: "## U1.1 Title" lessons, inline "> **Objective:** ..." labels,
+    bold lines as sub-headings, unmarked quiz options with the answer key held in an
+    author's note, and author's notes / sources that are never published."""
+    lines = text.split("\n")
+    keys, out, i = [], [], 0
+    while i < len(lines):  # pull author's notes (keeping answer keys) out of the text
+        if lines[i].startswith("> **AUTHOR'S NOTE"):
+            j = i
+            while j < len(lines) and lines[j].startswith(">"):
+                j += 1
+            note = " ".join(l.lstrip("> ") for l in lines[i:j])
+            m = re.search(r"answer key: ((?:\d+ [A-D](?:, )?)+)", note, re.I)
+            if m:
+                keys.append({int(a): b for a, b in re.findall(r"(\d+) ([A-D])", m.group(1))})
+            i = j
+            continue
+        out.append(lines[i])
+        i += 1
+    lines, res, section, key_i, mod_n, skip = out, [], "", 0, None, False
+    for l in lines:
+        m = re.match(r"# Procurely .*? Module [UA]?(\d+): (.+)", l)
+        if m:
+            mod_n = m.group(1)
+            res.append(f"## Module {mod_n}: {m.group(2)}")
+            continue
+        if l.startswith("## "):
+            skip = False
+            h = l[3:].strip()
+            mm = re.match(r"[UA](\d+)\.(\d+) (.+)", h)
+            if mm:
+                section = "lesson"
+                res.append(f"## Lesson {mm.group(1)}.{mm.group(2)}: {mm.group(3)}")
+            elif h == "Glossary":
+                section = "glossary"
+                res.append("### Glossary")
+            elif h.lower() == "mastery check":
+                section = "quiz"
+                res.append(f"## Module {mod_n} Mastery Check")
+            elif re.search(r"end review", h, re.I):
+                section = "quiz"
+                res.append("## Course-End Review")
+            elif h == "Sources":
+                skip = True
+            else:
+                section = ""
+                res.append(l)
+            continue
+        if skip:
+            continue
+        if section == "lesson":
+            m = re.match(r"> \*\*(Objective|Retrieval practice|Takeaway|When you.re [^*:]+):\*\* ?(.*)", l)
+            if m:
+                label = {"Retrieval practice": "Retrieval Practice"}.get(m.group(1), m.group(1))
+                res.append(f"> **{label}**")
+                res.append("> " + ("1. " if label == "Retrieval Practice" else "") + m.group(2))
+                continue
+            m = re.match(r"\*\*([^*]+)\*\*$", l.strip())
+            if m:
+                res.append("### " + m.group(1).strip().rstrip("."))
+                continue
+        if section == "quiz":
+            m = re.match(r"\*\*(\d+)\.\*\* (.*)", l)
+            if m:
+                res.append(f"**Q{m.group(1)}.** {m.group(2)}")
+                cur_q = int(m.group(1))
+                cur_key = keys[min(key_i, len(keys) - 1)] if keys else {}
+                continue
+            m = re.match(r"([A-D])\. (.*)", l)
+            if m:
+                right = cur_key.get(cur_q) == m.group(1)
+                res.append(f"- {m.group(1)}. {m.group(2)}" + (" (correct)" if right else ""))
+                continue
+            if l.startswith("**") is False and l.strip() == "---":
+                pass
+        if section == "quiz" and l.strip() == "---":
+            key_i += 1
+        res.append(l)
+    return "\n".join(res)
+
 
 def parse_questions(lines):
     qs, cur = [], None
@@ -119,7 +203,8 @@ def blockify(body_lines):
 
 
 def parse_module(path):
-    lines = open(path, encoding="utf-8").read().split("\n")
+    raw = open(path, encoding="utf-8").read()
+    lines = (convert_procurely(raw) if FORMAT == "procurely" else raw).split("\n")
     mod = {"lessons": [], "check": [], "glossary": [], "review": []}
     for l in lines:
         m = re.match(r"## Module (\d+): (.+)", l)
@@ -186,7 +271,7 @@ def parse_lesson(mn, ln, title, seg):
             lesson["objective"] = clean(" ".join(txt))
             i = j
             continue
-        m = re.match(r"> \*\*(Retrieval Practice|Takeaway|When you.re working with an? (?:customer|supplier|buyer|team))\*\*", line)
+        m = re.match(r"> \*\*(Retrieval Practice|Takeaway|When you.re (?:working with an? (?:customer|supplier|buyer|team)|using the product|working in the panel))\*\*", line)
         if m:
             j = i + 1
             txt = []
@@ -380,6 +465,7 @@ def generate(cfg, out):
 if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1]))
     SHUFFLE = bool(cfg.get("shuffle_answers"))
+    FORMAT = cfg.get("format", "")
     if "--digest" in sys.argv:
         for f in cfg["files"]:
             m = parse_module(os.path.join(cfg["source_dir"], f))

@@ -61,7 +61,7 @@ Procurely Submit hands a finished proposal to a Procurely agent, who is a Resona
 
 Sending twice does nothing the second time. If an agent reopens the proposal, the customer sees a message that it was reopened for their edits and that their earlier copy is kept, and after editing they press Send revised proposal to agent, which locks it again.
 
-**The fee rule.** Agent-assisted submission carries a one-time fee that is separate from the subscription. A Procurely representative contacts the customer to confirm details and settle payment directly, and no work begins until that is settled. The product itself does not charge the fee, so a staff member has to make that call. Say it in those words, and do not quote an amount, offer a discount or promise different terms yourself, because published pricing is fixed and anything beyond it goes to the Business Owner (Joseph).
+**The fee rule.** Agent-assisted submission carries a one-time fee that is separate from the subscription. The product itself does not charge the fee, and no work begins until the fee has been settled. Do not quote an amount, say how it is paid, offer a discount or promise different terms yourself. The Business Owner (Joseph) handles the fee, so every question about the amount, payment or special terms goes to the Business Owner.
 
 **What staff do next.** An agent is assigned, works the compliance checks (insurance, bonding, business legitimacy and E-Verify), files the proposal, records the confirmation, and later records the award decision, which starts a post-award debrief. Only staff move a submission's status, and customers never do.
 
@@ -69,7 +69,7 @@ Sending twice does nothing the second time. If an agent reopens the proposal, th
 
 > **Retrieval practice:** A customer asks, "Is the agent fee in my plan?" Answer in two sentences using the fee rule, and name what is locked once the proposal is sent.
 
-> **Takeaway:** Sending a proposal to an agent locks it, moves the opportunity to Submit and starts a compliance report, while the one-time fee is separate from the plan, settled directly by a representative, and must be settled before any work begins.
+> **Takeaway:** Sending a proposal to an agent locks it, moves the opportunity to Submit and starts a compliance report, while the one-time fee is separate from the plan, handled by the Business Owner (Joseph), and must be settled before any work begins.
 
 > **When you're using the product:** If a customer wants to change a locked proposal, the answer is to ask the assigned agent to reopen it, not to look for a workaround. If they ask about the fee amount or special terms, route the question to the Business Owner (Joseph).
 
@@ -157,7 +157,7 @@ The next touchpoint date matters more than it looks, because when it passes the 
 | Regenerate | Rewrites one section, replacing its text including customer edits |
 | Finish | Writes only the sections that are still empty after an interrupted draft |
 | Procurely Submit | Hands a finished proposal to a Procurely agent to check and file |
-| One-time fee | A separate fee for agent-assisted submission, settled directly by a representative before work begins |
+| One-time fee | A separate fee for agent-assisted submission, handled by the Business Owner before work begins |
 | Messages | The page holding the team thread, proposal threads and Alliance conversations |
 | Alliance | A way for companies to team up on an opportunity |
 | Commit | A unit a partner spends to signal interest and rank higher; not refundable |
@@ -187,7 +187,7 @@ C. It writes only the empty parts of the section
 D. It sends the section to a Procurely agent
 
 **3.** A customer asks about the one-time fee for agent submission. Which answer is correct?
-A. It is separate from the plan, a representative settles it directly with the customer, and no work begins until it is settled
+A. It is separate from the plan, the Business Owner handles it, and no work begins until it is settled
 B. It is included in the Scout plan
 C. The product charges it automatically when the proposal is sent
 D. The agent can waive it if the customer asks

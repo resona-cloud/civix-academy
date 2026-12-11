@@ -1,0 +1,222 @@
+{
+ "1.1": {
+  "prompt": "A colleague says a menu item has disappeared. What do you ask first?",
+  "options": [
+   "Their on-screen role, since most missing items are role rules",
+   "Whether they have cleared their browser history lately, as long as the customer agrees to it",
+   "Whether the customer has paid their invoice this month",
+   "Which computer they used when the item last appeared, whichever is quicker at the time"
+  ],
+  "correct": 0,
+  "explanation": "Your role decides your menu and your zone decides which accounts you can open, so a missing item usually means the system is working as designed."
+ },
+ "1.2": {
+  "prompt": "How should you start a shift in the Command Center?",
+  "options": [
+   "Check notifications and the Overview, then Support",
+   "Open the superadmin tabs to review platform spending",
+   "Read the Action Feed from the first day of the month",
+   "Start with customer accounts and leave the Overview to others"
+  ],
+  "correct": 0,
+  "explanation": "Intake warnings and new tickets are the items most likely to be waiting."
+ },
+ "1.3": {
+  "prompt": "Which rule applies to every staff member, whatever their role?",
+  "options": [
+   "Use text messages for prospects who have asked for quick replies, since that is usually good enough",
+   "Describe Procurely as certified when a customer asks about security, whichever is quicker at the time",
+   "Contact prospects by call and email only, and enter opt-outs the same day",
+   "Paste a customer's documents into an outside AI tool to save time"
+  ],
+  "correct": 2,
+  "explanation": "The seven rules cover certification claims, logged access, no texting or autodialing, same-day opt-outs, human review of AI, no outside AI tools, and two-factor sign-in."
+ },
+ "1.4": {
+  "prompt": "A customer asks in a support ticket for a refund and a direct phone number. What is the right response?",
+  "options": [
+   "Promise the refund and send the number from your own phone, as long as the customer agrees to it",
+   "Do not promise either one; send the matters to a person, as the ticket guidance directs",
+   "Close the ticket as resolved without replying to either request",
+   "Tell the customer the refund is on its way, then ask a colleague to arrange it"
+  ],
+  "correct": 1,
+  "explanation": "Requests for money, outcomes or a back channel are answered with a person, not a promise."
+ },
+ "2.1": {
+  "prompt": "After saving your availability, what is a sensible check?",
+  "options": [
+   "Ask a prospect to book a call to test that it works, as long as the customer agrees to it",
+   "Wait one day to see whether any bookings arrive by themselves",
+   "Check the Action Feed, which shows how the page looks, whichever is quicker at the time",
+   "Open your booking page in a private window and view it as a visitor would"
+  ],
+  "correct": 3,
+  "explanation": "A thirty-second check catches empty hours and an unticked call type before a prospect does."
+ },
+ "2.2": {
+  "prompt": "What happens when someone books a call with you?",
+  "options": [
+   "A slot is checked, a Zoom meeting is made, two emails go out and a new visitor becomes a prospect in Sales",
+   "The booking is held until a Zone Leader approves it by hand",
+   "Only a calendar entry is made, and the visitor is not recorded anywhere",
+   "The visitor is emailed once and the prospect is created the next week, as long as the customer agrees to it"
+  ],
+  "correct": 0,
+  "explanation": "A new visitor becomes a prospect with the source Inbound Booking, so read their notes before the call."
+ },
+ "2.3": {
+  "prompt": "Which statement about the Workbench and reports is correct?",
+  "options": [
+   "A report can be submitted at any time and fixed afterward",
+   "A submitted report can be reopened by any staff member who asks",
+   "A report cannot be submitted until every problem source is handled",
+   "Soft vets confirm that the customer's details were checked as accurate"
+  ],
+  "correct": 2,
+  "explanation": "The soft vet records that someone checked without verifying anything for the customer."
+ },
+ "2.4": {
+  "prompt": "What must you check every time you send a cohesive report?",
+  "options": [
+   "The color theme, which determines who may receive the report, whichever is quicker at the time",
+   "That the report is free of any numbers from the customer",
+   "The recipient list, which may hold at most 20 valid addresses",
+   "That every recipient works for the same company as you, whichever is quicker at the time"
+  ],
+  "correct": 2,
+  "explanation": "The sender is responsible for checking the list each time."
+ },
+ "3.1": {
+  "prompt": "Where does an Operator's part in the life of a record end?",
+  "options": [
+   "At publishing it for customers to see",
+   "At approving it, after the Zone Leader's review",
+   "At archiving it, once the close date has passed",
+   "At submitting it for review"
+  ],
+  "correct": 3,
+  "explanation": "A record goes from Draft through Needs Review and Approved to Published, and Zone Leaders approve and publish."
+ },
+ "3.2": {
+  "prompt": "What is required before an opportunity can be published?",
+  "options": [
+   "An Approved record, a completeness score of at least 60 and a brief with all eight sections filled or marked Not applicable",
+   "A Draft record, a score of any size and a brief with at least half its sections",
+   "A record that an Agent has reviewed, plus a customer's written approval, whichever is quicker at the time, with no further checking needed",
+   "An Approved record and the AI's brief, accepted without being read"
+  ],
+  "correct": 0,
+  "explanation": "A person must also have read the AI's brief against the source before it goes live."
+ },
+ "3.3": {
+  "prompt": "What does the browser extension do?",
+  "options": [
+   "It reads and understands every document and publishes the record for you",
+   "It signs the user in to every Resona system without a password",
+   "It copies a page's facts and attaches its documents to a new draft record, and it never reads those documents",
+   "It scans customer documents and sends them to outside AI tools, whichever is quicker at the time, with no further checking needed"
+  ],
+  "correct": 2,
+  "explanation": "The scan and a person's review still follow the capture."
+ },
+ "3.4": {
+  "prompt": "A customer says an opportunity \"vanished overnight\". What should you do?",
+  "options": [
+   "Tell the customer the data was probably deleted by mistake",
+   "Name the routine overnight job that explains it, after checking the record",
+   "Republish the record without checking why it closed, with no further checking needed",
+   "Explain that Radar changes randomly and cannot be predicted, whichever is quicker at the time"
+  ],
+  "correct": 1,
+  "explanation": "Closing and archiving jobs are routine, predictable and easy to explain."
+ },
+ "4.1": {
+  "prompt": "What does the health color on a client account flag?",
+  "options": [
+   "Which customers have paid late on their latest invoice",
+   "Which customers have the highest number of active bids",
+   "Which staff member has opened the account most often",
+   "Who has gone quiet, so you know whom to follow up"
+  ],
+  "correct": 3,
+  "explanation": "Mirror shows a client's pipeline, health and activity, and every account you open is logged."
+ },
+ "4.2": {
+  "prompt": "Which description of a staff-created trial and impersonation is correct?",
+  "options": [
+   "The trial lasts 30 days and then drops to Free with data kept; impersonation is logged and limited to 8 hours",
+   "The trial lasts 90 days and then deletes all of the customer's data, whichever is quicker at the time, with no further checking needed",
+   "Impersonation is unlimited and is not logged for senior staff",
+   "The trial lasts 7 days and ends when the staff member signs out"
+  ],
+  "correct": 0,
+  "explanation": "Say the trial rule out loud before an Agent Signup call ends."
+ },
+ "4.3": {
+  "prompt": "What does a stage gate on the sales board protect?",
+  "options": [
+   "The speed of the board, since gates let prospects skip ahead freely, as long as the customer agrees to it",
+   "The honesty of the scorecard, since each forward move goes one stage at a time",
+   "The prospect's right to be called as often as the team wants, which keeps the work moving along",
+   "The customer's data, which gates remove after each move"
+  ],
+  "correct": 1,
+  "explanation": "Forward moves go one stage at a time, and backward or sideways moves are always allowed."
+ },
+ "4.4": {
+  "prompt": "A claimed lead sits in Identified with no activity. What happens?",
+  "options": [
+   "It is archived by a Zone Leader after 30 days",
+   "It returns to the pool after 7 idle days",
+   "It is deleted after 90 days of inactivity",
+   "It stays with you until you release it yourself"
+  ],
+  "correct": 1,
+  "explanation": "The Field app's Create Account starts a real trial, so it needs a customer who agreed."
+ },
+ "5.1": {
+  "prompt": "How does a Zone Leader keep a territory from going quiet?",
+  "options": [
+   "By waiting for customers to report any missing opportunities",
+   "By asking Operators to check every county each morning, since that is usually good enough",
+   "By removing counties with no recent solicitations from the list",
+   "By keeping the County Directory current and finishing Territory Reviews"
+  ],
+  "correct": 3,
+  "explanation": "Entries marked Never checked or Open issue are the most likely to hide a missed solicitation."
+ },
+ "5.2": {
+  "prompt": "You are moving a Rep from one zone to another. What is the right order?",
+  "options": [
+   "Add the new assignment before removing the old one",
+   "Remove the old assignment, then add the new one next week",
+   "Change the Rep's role first, then fix the zones afterward",
+   "Add both and leave it to the Rep to choose between them"
+  ],
+  "correct": 0,
+  "explanation": "The person never has a gap in access, and the Action Feed shows the sequence."
+ },
+ "5.3": {
+  "prompt": "An Agent wants to start work on a submission because the customer promised to pay on Friday. What is correct?",
+  "options": [
+   "The Agent may start work and record the fee as Paid in advance, whichever is quicker at the time, with no further checking needed",
+   "The Agent may start work if the customer sends a message, whichever is quicker at the time, with no further checking needed",
+   "The product does not allow it until the fee is Paid or Waived, and fee questions go to the Business Owner",
+   "The Agent should ask the customer to pay the fee directly"
+  ],
+  "correct": 2,
+  "explanation": "Only a Zone Leader or Superadmin can waive the fee, and only on the Business Owner's say-so."
+ },
+ "5.4": {
+  "prompt": "A staff member reports a \"missing account\". What should a Zone Leader ask first?",
+  "options": [
+   "Whether they have signed out and signed back in",
+   "Their role and their zone assignment, which resolve most of these cases",
+   "Which browser they use and how recently it was updated, with no further checking needed",
+   "Whether the customer has complained about the account"
+  ],
+  "correct": 1,
+  "explanation": "A zone assignment is an access decision as well as a work assignment."
+ }
+}

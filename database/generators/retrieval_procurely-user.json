@@ -1,0 +1,178 @@
+{
+ "1.1": {
+  "prompt": "A customer says she is \"on Agent\". Why can this be confusing, and what should you say?",
+  "options": [
+   "\"Agent\" is only ever a plan, so the sentence can be taken at face value, as long as the customer agrees to it",
+   "\"Agent\" is only ever a database name that customers never see on their screens",
+   "\"Agent\" is both a plan and a sales role, so say \"Agent plan\" for the plan and \"sales agent\" for the person",
+   "\"Agent\" means the customer needs to hire a person, so confirm that first, which keeps the work moving along"
+  ],
+  "correct": 2,
+  "explanation": "The same word names the $149 plan and the on-screen name for Resona's sales role, so be exact about which one you mean."
+ },
+ "1.2": {
+  "prompt": "Which description of sign-up and onboarding is correct?",
+  "options": [
+   "Sign-up needs a payment card, and onboarding has nine required steps, whichever is quicker at the time, with no further checking needed",
+   "Onboarding is optional, and customers go straight to Radar without a Dashboard, whichever is quicker at the time, with no further checking needed",
+   "Sign-up needs a Business License before the customer can enter the app",
+   "Sign-up asks for five things and onboarding has four steps, of which only the business details and a primary service are strictly required"
+  ],
+  "correct": 3,
+  "explanation": "The customer lands on the Dashboard with a tour and a nine-item checklist that ticks itself."
+ },
+ "1.3": {
+  "prompt": "A customer says they do not know where to start. What is the best first step?",
+  "options": [
+   "Open the Open Actions card, start with the high-priority items, and ask which one is blocking them",
+   "Walk through every widget on the Dashboard in order, whichever is quicker at the time, with no further checking needed",
+   "Send the customer to the Billing page to check the plan",
+   "Tell the customer to wait until the next-actions panel is rebuilt"
+  ],
+  "correct": 0,
+  "explanation": "A concrete first step works better than a tour of every widget."
+ },
+ "1.4": {
+  "prompt": "What does the Profile complete badge tell an agency or a customer?",
+  "options": [
+   "That Procurely has verified the company's licenses and insurance, as long as the customer agrees to it",
+   "That the company has been approved to bid on all public work",
+   "That the profile is complete and recently active, but not that Procurely has verified anything",
+   "That the company has won contracts through Procurely, whichever is quicker at the time, with no further checking needed"
+  ],
+  "correct": 2,
+  "explanation": "The badge reflects what the customer has uploaded and the activity on the account, and it is not a verification."
+ },
+ "2.1": {
+  "prompt": "A customer cannot find a federal bid on Radar. What should you say?",
+  "options": [
+   "That the data feed is down and should return tomorrow",
+   "That Radar covers state and local solicitations only, so the bid is not missing or broken",
+   "That federal bids appear only for customers on the Team plan",
+   "That the customer should add more index codes to see federal bids, since that is usually good enough"
+  ],
+  "correct": 1,
+  "explanation": "Radar shows open Georgia state and local solicitations, and federal bids are outside its scope."
+ },
+ "2.2": {
+  "prompt": "A customer is blocked from moving an opportunity forward. What do you check first?",
+  "options": [
+   "The customer's payment history for the past year, whichever is quicker at the time",
+   "Whether the customer has an outstanding support ticket",
+   "The activity log of a different customer on the same plan, whichever is quicker at the time",
+   "The message on screen, which usually names the plan limit or the move rule"
+  ],
+  "correct": 3,
+  "explanation": "The on-screen message usually says whether a plan limit or a move rule is the cause."
+ },
+ "2.3": {
+  "prompt": "In Qualify, how are unanswered questions handled in the fit score?",
+  "options": [
+   "Blanks count as zero, so an honest answer, including Unsure, gives a more useful score than leaving one empty",
+   "Blanks count as full points because nothing negative was entered",
+   "Blanks are ignored and the score is divided by the answered questions only, as long as the customer agrees to it",
+   "Blanks stop the score from being shown until every question is answered"
+  ],
+  "correct": 0,
+  "explanation": "Qualify turns seven questions into a fit score where blanks count as zero."
+ },
+ "2.4": {
+  "prompt": "A customer on a lower plan reaches Pursuit and asks for help with the proposal itself. What do you do?",
+  "options": [
+   "Offer to write the proposal for them outside the product",
+   "Check their plan first, and point them honestly to the published plan that includes proposal tools",
+   "Promise that the feature will be switched on for them this month",
+   "Tell them to recreate the opportunity so that it starts again, as long as the customer agrees to it"
+  ],
+  "correct": 1,
+  "explanation": "Proposal tools belong to the Agent plan, and an honest pointer to it serves the customer better than a workaround."
+ },
+ "3.1": {
+  "prompt": "What should you tell a customer before they press Regenerate on a proposal section?",
+  "options": [
+   "That every section of the proposal will be regenerated at once",
+   "That their edits to that section will be replaced",
+   "That regenerating is free of any effect on edits already made",
+   "That a person at Resona will review the new text before it is shown"
+  ],
+  "correct": 1,
+  "explanation": "Regenerating replaces edits in that section, and it is the most common cause of lost work."
+ },
+ "3.2": {
+  "prompt": "What happens when a customer sends a proposal to an agent?",
+  "options": [
+   "The proposal is deleted so that a fresh one can be written",
+   "The customer is charged the fee automatically by the product, with no further checking needed",
+   "The proposal stays open so the customer can keep editing it freely, whichever is quicker at the time",
+   "The proposal is locked, the opportunity moves to Submit and a compliance report starts"
+  ],
+  "correct": 3,
+  "explanation": "Sending locks the proposal, and an agent can reopen it if the customer needs to change something."
+ },
+ "3.3": {
+  "prompt": "Before a customer spends Alliance commits, what should you confirm?",
+  "options": [
+   "That they understand the spend is immediate and final, because commits are not refundable",
+   "That they have a refund policy ready in case they change their mind, whichever is quicker at the time",
+   "That their partner has already agreed to the arrangement in writing",
+   "That they have waited the full thirty days that the commit requires"
+  ],
+  "correct": 0,
+  "explanation": "Customers who treat commits as a refundable deposit are the ones who contact support afterward."
+ },
+ "3.4": {
+  "prompt": "How can Your Slice on the Market page help in a sales conversation?",
+  "options": [
+   "Quote it as the company's rank among all contractors, whichever is quicker at the time, with no further checking needed",
+   "Use it to promise that the customer will win more bids this year, which keeps the work moving along",
+   "Open it early and again after the customer adds profile items, so they watch the number change",
+   "Keep it closed until the customer asks to see their market share"
+  ],
+  "correct": 2,
+  "explanation": "Your Slice shows the value and count of opportunities the profile unlocks, which grows as the profile is completed."
+ },
+ "4.1": {
+  "prompt": "A customer says the Assistant \"could not find that\". What should you do?",
+  "options": [
+   "Ask the Assistant the same question again on the customer's behalf",
+   "Press File a support ticket from the same chat, so the team sees the whole conversation and the reason",
+   "Tell the customer that the Assistant is never wrong and should be trusted, since that is usually good enough",
+   "Close the chat and ask the customer to start a new conversation"
+  ],
+  "correct": 1,
+  "explanation": "The Assistant reads and explains but changes nothing, and the ticket button is how a customer reaches a person."
+ },
+ "4.2": {
+  "prompt": "A customer cannot see the Billing page. What is almost always the reason?",
+  "options": [
+   "The customer's browser needs to be updated before it will show, since that is usually good enough",
+   "The customer's plan has expired and needs to be renewed first, whichever is quicker at the time",
+   "The customer is a viewer, and viewers can never see any page",
+   "Billing belongs to the account owner, so offer to help the customer ask their owner"
+  ],
+  "correct": 3,
+  "explanation": "The owner alone controls team, seats and billing."
+ },
+ "4.3": {
+  "prompt": "Before you send a customer a portal or booking link, what should you check?",
+  "options": [
+   "That the customer has asked you to send it to a colleague of theirs",
+   "That the link has been forwarded to your manager for approval first, whichever is quicker at the time, with no further checking needed",
+   "That the customer has cleared the browser history on the device in use",
+   "That you are sending it to the customer's own contact, because anyone holding a portal link can open it until it expires"
+  ],
+  "correct": 3,
+  "explanation": "Portal links stay valid for 30 days and work for anyone who holds them."
+ },
+ "4.4": {
+  "prompt": "Which kind of customer question belongs with a person and not with you?",
+  "options": [
+   "The name of a Dashboard card or what it shows",
+   "What a plan limit is and which message appears when it is hit",
+   "Refunds, disputes and special terms",
+   "How to find the Profile page and which items score the most"
+  ],
+  "correct": 2,
+  "explanation": "Most questions come down to a plan limit, a role limit or a profile gap, and the rest go to a person."
+ }
+}
