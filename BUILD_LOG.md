@@ -421,3 +421,12 @@ Generated from `Courses/Relationship Building/` with `database/generators/course
 - Same decisions as High Yield Sales: every activity gates at 100%, one authored multiple-choice retrieval question per lesson, no auto-enrollment, author's notes not published.
 - Lesson 5.2 (Meeting Potential Talent) carried an editor note: **counsel must review it before anyone is assigned this course** (how work is described and how workers are classified). Not published as text.
 - Open items: counsel review of 5.2 (and 6.1–6.3 on gifts, recording and records); the person who handles partnership notes ("Business Owner"), sponsorship and public-statement decisions, and talent offers must be named by Resona; a company gifts policy and a records location are assumed by the lessons.
+
+## 2026-12-10 — Procurement in Practice course (migration 0031)
+
+Generated from `Courses/Procurement In Practice/` (config `courses_procurement-in-practice.json`, retrieval questions `retrieval_procurement-in-practice.json`). Not applied until the owner runs it. About 400 KB, so run it from the Supabase SQL editor.
+
+- 11 modules, 52 lessons plus 11 module checks, 288 pages, 140 activities, a 20-question course-end review (the source's own length; Quick Review 7), 132 glossary terms, about 310 minutes.
+- Module checks have 6–10 questions each, as authored. The source put the right answer on B or C almost every time, so the generator now rotates the right answer evenly across A–D (module checks and the review). The generator's `shuffle_answers` option does this and skips any question that refers to other options ("neither", "both").
+- The source calls the prerequisite "Procurement Essentials"; the live course is Procurement Foundations, so the text is replaced. **Module-number cross-references ("Procurement Foundations, Module 3/5/6") were written against the source's numbering and have not been checked against the live course.**
+- Open items from the author's notes: counsel review of the lessons on gifts, lobbying and conflicts (11.3), teaming fronts and pass-throughs (9.4), and bid coordination (8.4–8.5); the 11.5 position table is based on a verbal description of Zone Leader, Rep and Operator and should be checked against the real roles; the mandatory-versus-preferred wording note (4.2) rests on common practice, not a single authoritative source.

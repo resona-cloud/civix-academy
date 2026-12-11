@@ -17,6 +17,8 @@ lesson, one gated block per module-check question, exam + quick_review rows.
 """
 import json, re, sys, os, collections
 
+SHUFFLE = False
+SHUFFLE_COUNT = [0]
 DRAFT_NOTES = []  # editor notes found in the source; reported, never published
 
 
@@ -46,20 +48,27 @@ def parse_questions(lines):
     for line in lines:
         m = re.match(r"\*\*Q(\d+)\.\*\*\s*(.*)", line)
         if m:
-            cur = {"n": int(m.group(1)), "prompt": clean(m.group(2)), "options": [], "correct": None}
+            cur = {"n": int(m.group(1)), "prompt": clean(re.sub(r"^\(Module \d+\)\s*", "", m.group(2))), "options": [], "correct": None}
             qs.append(cur)
             continue
         m = re.match(r"- (\*\*)?([A-D])\.\s*(.*?)(\*\*)?( \(correct\))?\s*$", line)
         if m and cur is not None:
             text = m.group(3)
-            is_correct = bool(m.group(5)) or text.endswith("(correct)")
-            text = re.sub(r"\*\*|\s*\(correct\)\s*$", "", text).strip()
+            is_correct = bool(m.group(5)) or bool(re.search(r"\(correct[^)]*\)\s*$", text))
+            text = re.sub(r"\*\*|\s*\(correct[^)]*\)\s*$", "", text).strip()
             cur["options"].append(clean(text))
             if is_correct:
                 cur["correct"] = m.group(2).lower()
             assert m.group(2).lower() == "abcd"[len(cur["options"]) - 1], (cur["n"], line)
     for q in qs:
         assert len(q["options"]) == 4 and q["correct"], f"bad question: {q}"
+        if SHUFFLE and not re.search(r"\b(neither|both|all of the above|none of the above)\b", " ".join(q["options"]), re.I):
+            # the source skews its answer letters; swap the right answer into a rotating slot
+            target = SHUFFLE_COUNT[0] % 4
+            SHUFFLE_COUNT[0] += 1
+            cur_i = "abcd".index(q["correct"])
+            q["options"][cur_i], q["options"][target] = q["options"][target], q["options"][cur_i]
+            q["correct"] = "abcd"[target]
     return qs
 
 
@@ -134,7 +143,7 @@ def parse_module(path):
 
     # glossary may sit at the tail of the last lesson segment
     for k, l in enumerate(lines):
-        if l.startswith("### Glossary"):
+        if re.match(r"### (Chunk \d+: )?Glossary", l):
             t = k + 1
             while t < len(lines) and not lines[t].startswith("|"):
                 t += 1
@@ -150,8 +159,11 @@ def parse_module(path):
 
 def parse_lesson(mn, ln, title, seg):
     # cut at the glossary heading, which lives in the last lesson's segment
-    cut = next((k for k, l in enumerate(seg) if l.startswith("### Glossary")), len(seg))
-    seg = seg[:cut]
+    gl = lambda l: re.match(r"### (Chunk \d+: )?Glossary", l)
+    cut = next((k for k, l in enumerate(seg) if gl(l)), None)
+    if cut is not None:
+        end = next((k for k in range(cut + 1, len(seg)) if seg[k].startswith((">", "## "))), len(seg))
+        seg = seg[:cut] + seg[end:]
     lesson = {"n": ln, "module": mn, "title": title, "objective": "", "pages": [], "takeaway": "", "when": "", "retrieval": [], "words": 0}
     page = None
     buf = []
@@ -174,7 +186,7 @@ def parse_lesson(mn, ln, title, seg):
             lesson["objective"] = clean(" ".join(txt))
             i = j
             continue
-        m = re.match(r"> \*\*(Retrieval Practice|Takeaway|When you.re working with a customer)\*\*", line)
+        m = re.match(r"> \*\*(Retrieval Practice|Takeaway|When you.re working with an? (?:customer|supplier|buyer|team))\*\*", line)
         if m:
             j = i + 1
             txt = []
@@ -188,11 +200,12 @@ def parse_lesson(mn, ln, title, seg):
                 lesson["retrieval"] = [clean(re.sub(r"^\d+\.\s*", "", t)) for t in txt]
             else:
                 lesson["when"] = clean(" ".join(txt))
+                lesson["when_title"] = clean(m.group(1))
             i = j
             continue
         if line.startswith("### "):
             flush()
-            page = {"title": clean(line[4:]), "blocks": []}
+            page = {"title": clean(re.sub(r"^Chunk \d+: ", "", line[4:])), "blocks": []}
             lesson["pages"].append(page)
         else:
             if page is None and line.strip() and line.strip() != "---":
@@ -299,7 +312,7 @@ def generate(cfg, out):
             if les["takeaway"]:
                 rec.append(f"    (v_p, 'callout', 1, {J({'title': 'Takeaway', 'tone': 'success', 'body': les['takeaway']})})")
             if les["when"]:
-                when = {"title": "When you're working with a customer", "tone": "info", "body": les["when"]}
+                when = {"title": les.get("when_title", "When you're working with a customer"), "tone": "info", "body": les["when"]}
                 rec.append("    (v_p, 'callout', %d, %s)" % (len(rec) + 1, J(when)))
             if not rec:
                 problems.append(f"lesson {key} has no takeaway")
@@ -329,7 +342,7 @@ def generate(cfg, out):
 
     # exam + quick review
     review = [q_ for m in mods for q_ in m["review"]]
-    if len(review) != 12:
+    if len(review) != cfg.get("review_count", 12):
         problems.append(f"course-end review has {len(review)} questions")
     w("  ------------------------------------------------------------------\n  -- Course-end cumulative review: exam (80% to pass) + quick_review that\n  -- samples from the exam's pool (see 0013_study_center_schema.sql).\n  ------------------------------------------------------------------")
     w(f"  insert into public.assessments (course_id, assessment_type, title, passing_score, question_count, status)\n  values (v_course_id, 'exam', {q(cfg['review_title'])}, 80, {len(review)}, 'published')\n  returning id into v_exam_id;\n")
@@ -366,6 +379,7 @@ def generate(cfg, out):
 
 if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1]))
+    SHUFFLE = bool(cfg.get("shuffle_answers"))
     if "--digest" in sys.argv:
         for f in cfg["files"]:
             m = parse_module(os.path.join(cfg["source_dir"], f))
@@ -373,4 +387,9 @@ if __name__ == "__main__":
                 print(f"\n=== {m['n']}.{l['n']} {l['title']}\nOBJ: {l['objective']}\nTAKE: {l['takeaway']}\nWHEN: {l['when']}\nRETR: " + " | ".join(l["retrieval"]))
         sys.exit()
     res = generate(cfg, sys.argv[2])
+    if cfg.get("text_replace"):
+        t = open(sys.argv[2], encoding="utf-8").read()
+        for a, b in cfg["text_replace"].items():
+            t = t.replace(a, b)
+        open(sys.argv[2], "w", encoding="utf-8").write(t)
     print(json.dumps(res, indent=1, ensure_ascii=False))

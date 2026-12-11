@@ -1,0 +1,574 @@
+{
+ "1.1": {
+  "prompt": "A supplier lost a public bid and assumes a cheaper competitor won. What is the most likely real cause?",
+  "options": [
+   "The buyer always prefers whichever supplier it has used most often in recent years, as long as the supplier agrees to it",
+   "The buyer discarded every price that was higher than the lowest one in the pile",
+   "The bid was rejected earlier for an avoidable mistake, such as a missed deadline or an ignored instruction",
+   "The bid was too well written for evaluators to compare it with the others fairly, since that is usually good enough"
+  ],
+  "correct": 2,
+  "explanation": "Most losses are avoidable errors in compliance and clarity, which come before competitiveness."
+ },
+ "1.2": {
+  "prompt": "Why should a supplier learn who is involved in a purchase before pitching?",
+  "options": [
+   "Titles on an organization chart always show who decides each purchase exactly",
+   "The most senior person always makes the whole decision without consulting anyone",
+   "Pitching to many people at once is the quickest way to win an award from them",
+   "Several roles shape a purchase, and any one of them can slow or block it"
+  ],
+  "correct": 3,
+  "explanation": "Purchases are shaped by roles, calendars and relationships, so a supplier learns the structure and timing first."
+ },
+ "1.3": {
+  "prompt": "A readiness check finds several gaps in a supplier's paperwork. How should you treat them?",
+  "options": [
+   "As a short list of fixable items, stated honestly so no bid is rejected later",
+   "As proof that the supplier should never try to sell to government buyers",
+   "As details to leave out until after the supplier has won its first contract",
+   "As the buyer's problem to sort out once it has received the supplier's bid, whichever is quicker at the time"
+  ],
+  "correct": 0,
+  "explanation": "Gaps are normal and fixable, and an accurate picture on day one avoids a rejected bid later."
+ },
+ "2.1": {
+  "prompt": "Why does a consistent legal foundation matter to a bid?",
+  "options": [
+   "It lets the supplier choose any legal name on each form that it finds convenient, which keeps the work moving along",
+   "It guarantees a higher score from the evaluators on every criterion in the bid, whichever is quicker at the time",
+   "Mismatched names or records can cause delays and rejections unrelated to the quality of the work",
+   "It replaces the need for registrations, insurance and certifications altogether"
+  ],
+  "correct": 2,
+  "explanation": "A clean, consistent foundation prevents delays and rejections that have nothing to do with the work."
+ },
+ "2.2": {
+  "prompt": "What is the difference between insurance and a bond?",
+  "options": [
+   "Insurance guarantees performance; a bond pays for the supplier's accidents",
+   "Insurance pays for accidents; a bond guarantees the supplier will perform",
+   "Both do the same thing and the buyer accepts either one in place of the other",
+   "Insurance is only for large contracts, while a bond is needed for every purchase"
+  ],
+  "correct": 1,
+  "explanation": "Insurance covers accidents and losses, while a bond from a surety guarantees performance or payment."
+ },
+ "2.3": {
+  "prompt": "A supplier has completed its vendor registration. What does this accomplish?",
+  "options": [
+   "It guarantees that the supplier will receive work from that buyer this year",
+   "It covers every buyer in the country with a single registration for ever",
+   "It removes the need to update the registration after the first year has passed",
+   "It makes the supplier eligible, but it does not win anything on its own"
+  ],
+  "correct": 3,
+  "explanation": "Registration is entity by entity, needs maintenance, and only makes a supplier eligible."
+ },
+ "2.4": {
+  "prompt": "Which statement about certifications is most accurate?",
+  "options": [
+   "They are narrow, program-specific, and verified by someone other than us",
+   "They are open to any supplier who asks for one and can pay a small fee",
+   "They are verified by Resona staff before a supplier lists them on a bid, whichever is quicker at the time",
+   "They apply automatically to every buyer and every program in every state, which keeps the work moving along"
+  ],
+  "correct": 0,
+  "explanation": "Certifications can open doors, but each belongs to a program and is verified by that program's own body."
+ },
+ "2.5": {
+  "prompt": "What is the main benefit of a ready-to-send readiness package?",
+  "options": [
+   "It replaces the need to read the solicitation before the supplier submits a bid",
+   "It turns a supplier from interested into responsive in minutes when a bid appears",
+   "It is sent to every buyer in advance so that buyers will start to remember the supplier",
+   "It lets the supplier skip forms because the package already shows its capabilities"
+  ],
+  "correct": 1,
+  "explanation": "With documents gathered ahead of time, a supplier can respond quickly and completely."
+ },
+ "3.1": {
+  "prompt": "A supplier finds an opportunity on an aggregator website. What is the best next step?",
+  "options": [
+   "Treat the aggregator's version as the official notice and bid from that copy",
+   "Confirm the details at the buyer's own posting before relying on them",
+   "Wait until the aggregator sends a reminder before checking anything further",
+   "Assume nothing changed since the aggregator posted the opportunity last week"
+  ],
+  "correct": 1,
+  "explanation": "Aggregators help discovery, but everything must be confirmed at the buyer's own posting."
+ },
+ "3.2": {
+  "prompt": "A supplier gets few matching notices. What is the best way to improve this?",
+  "options": [
+   "Choose the broadest codes available regardless of the work the supplier does",
+   "Remove all keywords so that the system shows every notice in every category",
+   "Use one code system everywhere because buyers all use the same system",
+   "Use the right code system for each buyer and add the buyer's own vocabulary"
+  ],
+  "correct": 3,
+  "explanation": "Codes decide which opportunities find a supplier, so use thorough, relevant codes backed by the buyer's own terms."
+ },
+ "3.3": {
+  "prompt": "When scanning a notice, which details deserve the closest attention?",
+  "options": [
+   "Dates, deadlines and addenda",
+   "The photographs and design of the notice",
+   "The length of the buyer's introduction",
+   "The names of the other suppliers on the list"
+  ],
+  "correct": 0,
+  "explanation": "A structured scan saves hours, and responsive bids are won or lost on dates, deadlines and addenda."
+ },
+ "3.4": {
+  "prompt": "What does a good routine for tracking opportunities look like?",
+  "options": [
+   "A single search done once and saved for use throughout the year ahead",
+   "A daily scan with a separate list in each person's own notebook for notes",
+   "A weekly check of the sources with one tracking list so nothing slips",
+   "Waiting for buyers to contact the supplier whenever they need its services"
+  ],
+  "correct": 2,
+  "explanation": "Early signals help a supplier prepare, and a weekly routine with one list prevents missed opportunities."
+ },
+ "4.1": {
+  "prompt": "In what order should a reader approach a solicitation's parts?",
+  "options": [
+   "Start with the terms and stop reading if anything looks difficult at all, with no further checking needed",
+   "Read the work, instructions and scoring together first, then the forms and terms",
+   "Read only the scoring section and rely on a colleague for everything else",
+   "Start with the forms since they take the longest to complete and sign off"
+  ],
+  "correct": 1,
+  "explanation": "A solicitation covers the work, instructions, scoring, forms and terms; read the first three together, then the rest."
+ },
+ "4.2": {
+  "prompt": "A requirement in a solicitation is unclear. What should the supplier do?",
+  "options": [
+   "Make a reasonable guess and describe it in the proposal as the supplier's assumption",
+   "Rewrite the requirement in the supplier's own words so that it is clearer",
+   "Ask a friendly contact at the buyer over the phone and rely on the reply",
+   "Ask in writing, and never change the buyer's mandatory terms without review"
+  ],
+  "correct": 3,
+  "explanation": "Know which requirements are gates, ask in writing when unclear, and do not alter mandatory terms."
+ },
+ "4.3": {
+  "prompt": "How should effort be spread across a proposal?",
+  "options": [
+   "Equally across every section regardless of how much each one is worth",
+   "Mostly on the sections that the supplier finds easiest and enjoys writing",
+   "Mostly on the cover page since evaluators read that first and remember it",
+   "In proportion to the points available, after clearing every gate"
+  ],
+  "correct": 3,
+  "explanation": "Scoring is a map of where the points are, so effort follows the points once the gates are cleared."
+ },
+ "4.4": {
+  "prompt": "A supplier finds a worrying clause in the terms and conditions. What is the right response?",
+  "options": [
+   "Delete the clause from its copy so that it does not apply to the supplier",
+   "Ignore it, because terms are separate from the bid and are not enforced",
+   "Flag it early and leave the legal judgment to counsel",
+   "Reassure the supplier that it is standard and tell them to go ahead"
+  ],
+  "correct": 2,
+  "explanation": "Terms are part of the bid, so find them early, flag the ones that matter, and leave legal judgment to counsel."
+ },
+ "4.5": {
+  "prompt": "What is the goal of a reading workflow?",
+  "options": [
+   "A short summary of the document that avoids reading most of it fully",
+   "Exact knowledge of what is required, when, and in what form",
+   "A list of the sections the supplier likes best and plans to emphasize",
+   "A guess at the buyer's budget based on the length of the document"
+  ],
+  "correct": 1,
+  "explanation": "A workflow turns a long document into a short plan of what is required, when and in what form."
+ },
+ "5.1": {
+  "prompt": "How should a supplier think about a no-bid decision?",
+  "options": [
+   "As a failure that should be avoided so that the buyer does not feel offended, as long as the supplier agrees to it",
+   "As a sign that the supplier lacks ambition and is unlikely to grow later",
+   "As something to decide only after most of the proposal has been drafted, as most suppliers in practice do",
+   "As a good decision when the opportunity does not fit, because selectivity is an advantage"
+  ],
+  "correct": 3,
+  "explanation": "Selectivity is a competitive advantage, and a good no-bid is a good decision."
+ },
+ "5.2": {
+  "prompt": "In what order do the seven bid/no-bid questions work best?",
+  "options": [
+   "Gates first, then fit, odds, return and risk",
+   "Return first, then odds, and gates only if time remains afterward",
+   "Risk first, then return, and ignore fit when the dollar value is large",
+   "Odds first, then whichever question the supplier finds easiest to answer"
+  ],
+  "correct": 0,
+  "explanation": "The seven questions turn a gut feeling into a documented decision, starting with the gates."
+ },
+ "5.3": {
+  "prompt": "A specification seems written around one product. How should you treat it?",
+  "options": [
+   "As proof of wrongdoing that should be announced to the other suppliers",
+   "As a reason to submit anyway and complain to others after the award",
+   "As a question to ask the buyer, and not as an accusation",
+   "As something to ignore because specifications are rarely read closely"
+  ],
+  "correct": 2,
+  "explanation": "Suspicious specifications are questions to ask, not accusations to make."
+ },
+ "5.4": {
+  "prompt": "Before deciding to bid, which financial point deserves a check?",
+  "options": [
+   "Only the total price, since payment timing is the buyer's own concern, since that is usually good enough",
+   "Payment reality, structure and terms, because a bid is a financial commitment",
+   "Only the supplier's wish for profit, with no thought for the buyer's budget, whichever is quicker at the time",
+   "Only whether the buyer is likely to pay a deposit before work begins"
+  ],
+  "correct": 1,
+  "explanation": "A bid commits money, so check how and when payment really works before deciding."
+ },
+ "5.5": {
+  "prompt": "How should a bid/no-bid decision be handled once made?",
+  "options": [
+   "Write it down briefly and communicate it politely",
+   "Keep it to yourself so that no one can hold it against you later on",
+   "Tell the buyer only if the supplier decides to bid on the work offered",
+   "Change it later without noting why so the record shows a clean history"
+  ],
+  "correct": 0,
+  "explanation": "A short written decision, communicated politely, builds better judgment and relationships."
+ },
+ "6.1": {
+  "prompt": "What is the purpose of a compliance matrix?",
+  "options": [
+   "It turns a long document into a checklist the whole team can work from",
+   "It replaces the proposal because it lists the supplier's capabilities in full",
+   "It shows the buyer which suppliers have been disqualified on earlier bids",
+   "It is a pricing table that is submitted in place of the cost proposal"
+  ],
+  "correct": 0,
+  "explanation": "The matrix is the spine of a responsive bid, giving the team a shared checklist."
+ },
+ "6.2": {
+  "prompt": "How should required forms be handled?",
+  "options": [
+   "Complete them in the last hour since they are only administrative paperwork, as most suppliers in practice do",
+   "Use the supplier's own template where it looks cleaner than the buyer's form, with no further checking needed",
+   "Treat them as gates: track each, use the buyer's version and leave no blanks",
+   "Skip those that seem not to apply and explain in the cover letter later"
+  ],
+  "correct": 2,
+  "explanation": "Forms are gates, not paperwork for the end of the process."
+ },
+ "6.3": {
+  "prompt": "When should a supplier check who may sign and in which legal name?",
+  "options": [
+   "At the end, after the rest of the bid is complete and ready to submit",
+   "At the start, because the right entity, signer and proof of authority are basic requirements",
+   "Only if the buyer asks about it after the bid has been opened by them",
+   "Never, since any employee may sign for the company on a bid document, which keeps the work moving along"
+  ],
+  "correct": 1,
+  "explanation": "These are basic requirements, so check them at the start and not the end."
+ },
+ "6.4": {
+  "prompt": "What is the safest approach to submitting a bid?",
+  "options": [
+   "Submit in the final minutes so that no one else can see the offer first, which keeps the work moving along",
+   "Submit by email to a friendly contact and ask them to confirm receipt later",
+   "Wait for the portal to prompt the supplier before starting the submission",
+   "Set up early, test the process, submit before the last minutes and save proof"
+  ],
+  "correct": 3,
+  "explanation": "Submission is a task with its own risks, so prepare early and keep proof."
+ },
+ "6.5": {
+  "prompt": "What best prevents most disqualifications?",
+  "options": [
+   "A matrix, a forms list, a signature check, a submission test and an independent review",
+   "A longer proposal with more pages and attachments than the other bidders offer, with no further checking needed",
+   "A last-minute read by the person who wrote the proposal in the final hour",
+   "A lower price than the incumbent so the buyer overlooks small errors made"
+  ],
+  "correct": 0,
+  "explanation": "Most disqualifications are preventable with those five checks together."
+ },
+ "7.1": {
+  "prompt": "How should a proposal be written for the people who score it?",
+  "options": [
+   "Long and varied so that evaluators are impressed by the supplier's range of skills",
+   "Written in the supplier's preferred style, whatever order the buyer used",
+   "Compliant, specific and easy for evaluators to search for the answers they need",
+   "Focused on the supplier's history and size before the buyer's requirements"
+  ],
+  "correct": 2,
+  "explanation": "Evaluators search for answers, so clear, specific, customer-focused writing earns points."
+ },
+ "7.2": {
+  "prompt": "What does it mean to mirror the solicitation?",
+  "options": [
+   "Copy the buyer's text into the response so the supplier does not need to write",
+   "Reorganize the response to put the supplier's strongest points first overall",
+   "Follow the buyer's order, words and numbering in an easy-to-scan layout",
+   "Use the supplier's own headings so the response looks distinct from others"
+  ],
+  "correct": 2,
+  "explanation": "A mirrored response uses the buyer's order, words and numbering so evaluators find answers quickly."
+ },
+ "7.3": {
+  "prompt": "What makes a win theme useful?",
+  "options": [
+   "A slogan that repeats the supplier's name as often as possible in the text",
+   "A long list of every strength the supplier has in no particular order",
+   "A claim that the supplier is the best, supported by its own opinion, as most suppliers in practice do",
+   "A clear theme with a discriminator and proof gives evaluators a reason to choose and remember"
+  ],
+  "correct": 3,
+  "explanation": "A few clear themes, each with a discriminator and proof, make a supplier memorable."
+ },
+ "7.4": {
+  "prompt": "Which choice of past performance is best?",
+  "options": [
+   "Relevant, well-performed projects described with specifics and verified by references",
+   "Every project the supplier has done, listed as briefly as it can be, since that is usually good enough",
+   "The largest projects, even where they differ from the work being bid",
+   "Projects described in general terms so that no details can be checked"
+  ],
+  "correct": 0,
+  "explanation": "Choose relevant, well-performed projects, use specifics, verify references and never overstate."
+ },
+ "7.5": {
+  "prompt": "What turns a compliant response into a persuasive one?",
+  "options": [
+   "A final proofread by the writer alone to catch the last small errors, which keeps the work moving along",
+   "More technical terms so that the response sounds expert to evaluators",
+   "A clear summary, plain language, tailored text and an independent evaluator-style review",
+   "Reused text from earlier bids so that the writing is consistent throughout"
+  ],
+  "correct": 2,
+  "explanation": "Summary, plain language, tailoring and independent review finish the response."
+ },
+ "8.1": {
+  "prompt": "What should a supplier learn first about how price is evaluated?",
+  "options": [
+   "The names of the other bidders, since they set the price to beat",
+   "The award method and the weights, which show how much price matters",
+   "The buyer's total budget, since it is always shared in the notice",
+   "The lowest price from an earlier award, which becomes the target for bids"
+  ],
+  "correct": 1,
+  "explanation": "The award method and weights show how much price matters and how much quality can buy back."
+ },
+ "8.2": {
+  "prompt": "How should a price be built?",
+  "options": [
+   "From the buyer's budget, adjusted by whatever profit the supplier hopes for",
+   "From last year's price, increased by a fixed percentage for all of the bids",
+   "From the lowest competitor's price, reduced slightly to be sure of winning, as most suppliers in practice do",
+   "From real costs, checked against market information and rechecked by a second person"
+  ],
+  "correct": 3,
+  "explanation": "Build from real costs, check the market, have a second person recheck, and decide profit on purpose."
+ },
+ "8.3": {
+  "prompt": "What does the contract type decide?",
+  "options": [
+   "Who carries the risk, so price and time costs should be considered with it",
+   "Only the paperwork used, since the risks are the same for all types, since that is usually good enough",
+   "Only how quickly the buyer pays, which is set by the type chosen, as long as the supplier agrees to it",
+   "Nothing that affects price, because risk is the buyer's concern alone"
+  ],
+  "correct": 0,
+  "explanation": "The contract type decides who carries the risk, and time adds costs that are easy to forget."
+ },
+ "8.4": {
+  "prompt": "Why can a price that is too low or out of balance be a problem?",
+  "options": [
+   "It always wins, so the supplier should keep it low whatever the work costs",
+   "It can lose later, because it may be unrealistic or distorted across items",
+   "It is rejected automatically by the evaluators without any further review, which keeps the work moving along",
+   "It matters only if the supplier is a small business with little cash, whichever is quicker at the time"
+  ],
+  "correct": 1,
+  "explanation": "A good price is realistic, balanced and explainable; too low and distorted can lose later."
+ },
+ "8.5": {
+  "prompt": "Who decides the price in a bid prepared with Resona's help?",
+  "options": [
+   "Resona, since it understands what buyers are willing to pay",
+   "The supplier, using real costs and honest help from us",
+   "The buyer, which tells the supplier the price in the notice",
+   "The most junior person, so that senior staff are not blamed"
+  ],
+  "correct": 1,
+  "explanation": "Price is a deliberate business decision made by the supplier; we support it honestly."
+ },
+ "9.1": {
+  "prompt": "How should a supplier decide whether to team up?",
+  "options": [
+   "Team with whichever supplier is nearest, whatever the gap or the work",
+   "Team with as many suppliers as possible so the proposal looks large",
+   "Avoid teaming altogether since sharing work always lowers the profit",
+   "Match the structure to the gap, the work and what the buyer allows"
+  ],
+  "correct": 3,
+  "explanation": "Teaming solves a real gap, and the structure should match the gap, the work and the buyer's rules."
+ },
+ "9.2": {
+  "prompt": "What belongs in a teaming agreement?",
+  "options": [
+   "A written deal with clear roles, reviewed by the supplier's attorney",
+   "A friendly understanding that is confirmed by a handshake and a note",
+   "Roles left open so the partners can adjust them once the work is awarded",
+   "A statement that Resona will draft and sign it for the suppliers"
+  ],
+  "correct": 0,
+  "explanation": "Choose partners for real fit and capacity, put the deal in writing, and have an attorney review it."
+ },
+ "9.3": {
+  "prompt": "Who is responsible for the result of a subcontracted job?",
+  "options": [
+   "The subcontractor alone, since it performs the work in question",
+   "The buyer, since it chose to accept a bid that used subcontractors",
+   "The prime, which should use written subcontracts, flow-down and timely payment",
+   "No one, provided the subcontract was signed by both of the parties, since that is usually good enough"
+  ],
+  "correct": 2,
+  "explanation": "The prime owns the result, so written subcontracts, flow-down terms and timely payment protect everyone."
+ },
+ "9.4": {
+  "prompt": "A solicitation sets a participation goal. How should the supplier treat it?",
+  "options": [
+   "As a suggestion that can be met by listing firms that will do little, with no further checking needed",
+   "As a real obligation: list firms honestly, use them for real work and document it",
+   "As the subcontractor's responsibility to meet on the prime's behalf, as long as the supplier agrees to it",
+   "As something to report accurately only if the buyer asks for it later"
+  ],
+  "correct": 1,
+  "explanation": "Participation goals are real obligations that call for honest listing, real work, documentation and accurate reports."
+ },
+ "9.5": {
+  "prompt": "What is our role in a supplier's teaming arrangement?",
+  "options": [
+   "We draft the agreement and certify that the partners are eligible",
+   "We choose the partners and negotiate the terms for the supplier",
+   "We stay out of it entirely, even if a claim looks inaccurate",
+   "We organize and flag, but we do not draft or certify"
+  ],
+  "correct": 3,
+  "explanation": "Honest teaming means real roles, accurate claims, written deals and attorney review."
+ },
+ "10.1": {
+  "prompt": "What should a supplier do after submitting a bid?",
+  "options": [
+   "Contact the evaluators to ask how the bid is scoring and push for an answer, since that is usually good enough",
+   "Stop paying attention until the buyer announces its decision in public, with no further checking needed",
+   "Begin the work early to show the buyer that the supplier is committed",
+   "Respond on time, stay within the rules, keep records and prepare for both outcomes"
+  ],
+  "correct": 3,
+  "explanation": "After submitting, the job is to respond on time, follow the rules, keep records and prepare for both outcomes."
+ },
+ "10.2": {
+  "prompt": "What is a debrief?",
+  "options": [
+   "A formal complaint about the award that the supplier files with the buyer",
+   "A chance to ask the buyer to change the scoring of the bid after award",
+   "Free feedback that a supplier should ask for early and in writing",
+   "A meeting that is held only with the winner of the bid to plan the work"
+  ],
+  "correct": 2,
+  "explanation": "A debrief is free feedback; ask early, ask in writing, listen and improve."
+ },
+ "10.3": {
+  "prompt": "A supplier thinks an award was wrong. What should you do?",
+  "options": [
+   "Wait a few weeks to see whether the buyer corrects the matter itself",
+   "Escalate at once, because protest rules differ and deadlines are short",
+   "Advise the supplier whether the protest will succeed and how to word it",
+   "Tell other suppliers so that they can join the complaint with the buyer"
+  ],
+  "correct": 1,
+  "explanation": "Protest deadlines are short and rules vary, so escalate immediately."
+ },
+ "10.4": {
+  "prompt": "A supplier has been told it won. When should work start?",
+  "options": [
+   "As soon as the supplier hears the news, to show good faith to the buyer",
+   "When the supplier has bought the materials, to be sure of meeting the dates",
+   "When a friendly contact at the buyer says that work may go ahead",
+   "Only when the contract authorizes it, with everything confirmed in writing"
+  ],
+  "correct": 3,
+  "explanation": "Start only when authorized, confirm in writing, and follow the contract's rules for changes and invoices."
+ },
+ "10.5": {
+  "prompt": "Why do written changes and clean closeout matter?",
+  "options": [
+   "They build the track record that supports the next win",
+   "They are required only when the contract value is very large",
+   "They can be skipped when both sides agree by phone on what changed",
+   "They matter to the buyer alone and not to the supplier's reputation"
+  ],
+  "correct": 0,
+  "explanation": "Good performance, written changes, timely renewals and clean closeout create a track record for the next win."
+ },
+ "11.1": {
+  "prompt": "What is our role with a supplier?",
+  "options": [
+   "We decide for the supplier whenever it asks us what to do next",
+   "We write the supplier's bid and sign it on the supplier's behalf",
+   "We guide, organize, check and flag, while the supplier decides",
+   "We promise outcomes to the supplier if it follows our advice carefully"
+  ],
+  "correct": 2,
+  "explanation": "We guide, organize, check and flag; the supplier decides, and everything stays true and above board."
+ },
+ "11.2": {
+  "prompt": "How should you coach a supplier through the cycle?",
+  "options": [
+   "Tell the supplier exactly what to do at each stage so nothing is missed",
+   "Ask good questions, find the gap, let the supplier decide and write down what was agreed",
+   "Take over the paperwork whenever the supplier is short of time or staff, with no further checking needed",
+   "Avoid recording anything so the supplier does not feel pressured later"
+  ],
+  "correct": 1,
+  "explanation": "Coaching means asking, finding the gap, letting the supplier decide and recording what was agreed."
+ },
+ "11.3": {
+  "prompt": "You are unsure whether a situation breaks the rules. What should you do?",
+  "options": [
+   "Stop and ask",
+   "Use your best judgment and tell your leader afterward if it went wrong",
+   "Wait to see whether the buyer or the supplier raises a concern first",
+   "Follow whichever option helps the supplier most in the short term here"
+  ],
+  "correct": 0,
+  "explanation": "When unsure, stop and ask; stay honest, disclose conflicts and avoid gifts and improper contact."
+ },
+ "11.4": {
+  "prompt": "What do the four cases have in common?",
+  "options": [
+   "The right move is nearly always to stay true, stay in role, protect the process and escalate fast",
+   "The right move depends on which supplier is involved and how well you know them, since that is usually good enough",
+   "The right move is to help the supplier even if the rules must be stretched, since that is usually good enough",
+   "The right move is to wait and see before taking any step at all"
+  ],
+  "correct": 0,
+  "explanation": "In every case: stay true, stay in role, protect the process, and escalate quickly."
+ },
+ "11.5": {
+  "prompt": "How do the standards differ for a zone leader, a rep and an operator?",
+  "options": [
+   "Each position has its own standards and none of them overlap in any way",
+   "Only reps are bound by the standards since they meet suppliers directly, with no further checking needed",
+   "They share the same core: know the cycle, stay in role, stay honest and escalate early",
+   "Zone leaders may relax the standards when the supplier is a long-term client, which keeps the work moving along"
+  ],
+  "correct": 2,
+  "explanation": "Positions differ in tasks but share one core, which also applies to independent contractors."
+ }
+}
