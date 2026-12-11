@@ -1,0 +1,266 @@
+{
+ "1.1": {
+  "prompt": "Which question best tests whether your interest in a person is sincere?",
+  "options": [
+   "Will this person be able to sign a contract this quarter, and how soon?",
+   "What would I still want to do for them if they never bought anything?",
+   "How quickly can I move this conversation toward making a request?",
+   "Does this person know anyone more senior who could help us later?"
+  ],
+  "correct": 1,
+  "explanation": "A relationship stays valuable only while the leader's interest in the other person is real, and this question tests exactly that."
+ },
+ "1.2": {
+  "prompt": "Someone asks you for a decision that belongs to another person at Resona. What is the most trustworthy response?",
+  "options": [
+   "Say yes now so the conversation stays warm and then sort it out later",
+   "Say that it is not your area and leave it there",
+   "Tell them who will decide, when you will report back, and then do it",
+   "Give your best guess at what the answer will be and ask them to plan around it"
+  ],
+  "correct": 2,
+  "explanation": "A leader commits only what is theirs to commit and passes the rest on, naming who decides and when the answer will arrive."
+ },
+ "1.3": {
+  "prompt": "According to the lesson, which three qualities make a person seem trustworthy?",
+  "options": [
+   "Competence, caring and principle",
+   "Confidence, charm and persistence",
+   "Speed, volume and variety of contacts",
+   "Seniority, reputation and connections"
+  ],
+  "correct": 0,
+  "explanation": "Trust rests on whether a person seems able, caring and principled, so a leader builds all three and lets familiarity grow at the other person's pace."
+ },
+ "1.4": {
+  "prompt": "What do partnership, talent and brand presence have in common?",
+  "options": [
+   "They all aim at the same short-term sale and the same kind of result",
+   "They all follow identical steps and need exactly the same level of care",
+   "They all belong to the sales team and never to leaders in the field",
+   "One standard of honesty, restraint and respect for the other's choices"
+  ],
+  "correct": 3,
+  "explanation": "The purposes call for different care, but one common standard applies to all of them."
+ },
+ "2.1": {
+  "prompt": "Why should a leader avoid treating small business support organizations as a source of customers?",
+  "options": [
+   "They exist to support members; treating them as a lead list betrays that",
+   "They never include business owners among their members at any level",
+   "Resona has no reason to work alongside local businesses of any size",
+   "They charge a fee for every introduction that anyone asks them to make"
+  ],
+  "correct": 0,
+  "explanation": "Each group in a community exists for its own reason, and a leader respects what it is actually for."
+ },
+ "2.2": {
+  "prompt": "A map of your market is best used to:",
+  "options": [
+   "Rank people by how politely each one deserves to be treated by you",
+   "Decide where relationships are most worth building, treating all with courtesy",
+   "Record personal opinions about each person so you can use them later on",
+   "Replace the need to meet people in person with a tidy chart on the wall"
+  ],
+  "correct": 1,
+  "explanation": "A map helps choose where to build by purpose, fit, reputation, reciprocity and capacity, and it never decides whom to treat well."
+ },
+ "2.3": {
+  "prompt": "You are preparing for a first meeting. Which preparation is appropriate?",
+  "options": [
+   "Reading the person's family photos and private posts so you can mention them",
+   "Searching for the person's income, debts and personal history in depth",
+   "Writing questions from what they have said publicly about their work",
+   "Gathering as much as you can and using every piece of it in the meeting"
+  ],
+  "correct": 2,
+  "explanation": "Good preparation draws on public, professional sources and stops short of anything the person would be uncomfortable learning you had looked up."
+ },
+ "2.4": {
+  "prompt": "How should a leader decide how many relationships to take on?",
+  "options": [
+   "Take on as many as you can and hope the strongest ones survive the year",
+   "Match the number to the time you can truly give, after an honest look at your calendar",
+   "Match the number to the size of a target set by someone else for the quarter",
+   "Copy the number that a more senior leader happens to keep at any one time"
+  ],
+  "correct": 1,
+  "explanation": "Fewer real relationships serve people better than many forgotten ones, so the limit comes from honest capacity."
+ },
+ "3.1": {
+  "prompt": "A business owner tells you the business does not welcome visitors and asks you to leave. What do you do?",
+  "options": [
+   "Explain the benefits of Resona briefly before going",
+   "Leave courteously and without argument",
+   "Ask for a manager so you can make your case again",
+   "Return another day when the owner is away"
+  ],
+  "correct": 1,
+  "explanation": "A leader honors any request to leave without argument, and builds relationships through invitations, introductions and appointments."
+ },
+ "3.2": {
+  "prompt": "What is the best goal to set before attending an event?",
+  "options": [
+   "Collect as many business cards as you can before the room empties",
+   "Hand out Resona materials to everyone who walks past your spot",
+   "Have a few real conversations and note who you met and what you promised",
+   "Make sure everyone in the room hears what Resona sells before they leave"
+  ],
+  "correct": 2,
+  "explanation": "A modest, people-centered goal leads to better conversations than a quota of contacts."
+ },
+ "3.3": {
+  "prompt": "You forget someone's name partway through a conversation. What should you do?",
+  "options": [
+   "Avoid using any name for the rest of the conversation",
+   "Guess a name and hope it is right",
+   "Wait until they leave and ask someone else",
+   "Ask openly and politely, then use the name"
+  ],
+  "correct": 3,
+  "explanation": "Asking openly shows that you care about getting it right, and it is better than guessing or avoiding."
+ },
+ "3.4": {
+  "prompt": "You have sent two gentle follow-ups and had no reply. What is the right next step?",
+  "options": [
+   "Send a third message that stresses the deadline",
+   "Let the silence stand and leave the door open",
+   "Call from a different number to reach them",
+   "Ask a mutual contact to press them for an answer"
+  ],
+  "correct": 1,
+  "explanation": "A good follow-up gives way to silence after a second gentle attempt, and the relationship is not forced."
+ },
+ "4.1": {
+  "prompt": "Why can a forgotten small promise cost more trust than a large project that is delivered?",
+  "options": [
+   "Large projects are rarely noticed by the other person at all",
+   "Small promises are easy to keep, so breaking one is almost never forgiven",
+   "It shows that your word is unreliable in everyday matters",
+   "Small promises are always written into a formal contract"
+  ],
+  "correct": 2,
+  "explanation": "Reliability is judged mostly through small commitments, so a leader keeps them, records them and says early when one must change."
+ },
+ "4.2": {
+  "prompt": "Which description best fits help that builds trust?",
+  "options": [
+   "Help given freely, without expecting the person to owe you",
+   "Help that is mentioned again the next time you ask a favor of them",
+   "Help offered in a way that is certain to be remembered and repaid",
+   "Help that is stored up until it can be traded for something later"
+  ],
+  "correct": 0,
+  "explanation": "Information, introductions and small acts build trust when they are given for their own sake and backfire when used to create obligations."
+ },
+ "4.3": {
+  "prompt": "How should a leader decide how often to contact a relationship?",
+  "options": [
+   "Set a rhythm for each person and purpose, with a real reason each time",
+   "Contact everyone at the same fixed interval, whatever the relationship",
+   "Contact people more often whenever they have not replied to you yet",
+   "Contact people only at the moments when you need something from them"
+  ],
+  "correct": 0,
+  "explanation": "Cadence follows the person and the purpose, and each contact needs a real reason."
+ },
+ "4.4": {
+  "prompt": "You realize you have made a mistake that affected someone. What should you do first?",
+  "options": [
+   "Wait to see whether they notice, then explain only if they ask",
+   "Contact them promptly: what happened, what you will do, and when",
+   "Explain at length why it was not really your fault and how it happened",
+   "Ask a colleague to mention it to them on your behalf to keep things calm"
+  ],
+  "correct": 1,
+  "explanation": "A prompt, truthful account with a plan to put it right keeps trust through difficulties."
+ },
+ "5.1": {
+  "prompt": "A local business owner asks in a meeting whether Resona will partner with them. What should you say?",
+  "options": [
+   "Yes, and say the details will follow in the next few days",
+   "Say you will pass what you learned to whoever decides, with a date for an answer",
+   "That it is very likely, so they can safely begin planning around it",
+   "That you cannot discuss it at all, and then close the meeting politely"
+  ],
+  "correct": 1,
+  "explanation": "A leader explores and listens, avoids anything that sounds like approval, and hands a factual note to the person who decides."
+ },
+ "5.2": {
+  "prompt": "Someone you meet asks how much people earn working with Resona. What is the right response?",
+  "options": [
+   "Quote the best result you have heard of from anyone you know",
+   "Give a typical figure so they have something concrete to work with",
+   "Say that you will not discuss anything about working with Resona",
+   "Make no claim on earnings; pass the question to whoever handles pay"
+  ],
+  "correct": 3,
+  "explanation": "Decisions about work are personal, so a leader makes no claims about earnings or certainty and passes pay questions to the person who handles them."
+ },
+ "5.3": {
+  "prompt": "You are asked to approve a sponsorship on the spot. What should you do?",
+  "options": [
+   "Agree on the spot, because refusing would look unfriendly",
+   "Offer a smaller amount to be safe, and call it a trial",
+   "Pass it to whoever decides and give a date for an answer",
+   "Agree if the cause is a good one and the room is watching"
+  ],
+  "correct": 2,
+  "explanation": "A leader never decides sponsorships or public statements alone, and passes each request to the person who decides."
+ },
+ "5.4": {
+  "prompt": "What best describes a double opt-in introduction?",
+  "options": [
+   "You give a seller the person's details and let the seller decide when to call",
+   "Both people agree to the introduction before it is made",
+   "The person is introduced first and asked afterward",
+   "You introduce everyone you meet to sales as a standing practice"
+  ],
+  "correct": 1,
+  "explanation": "The person chooses whether they would like the introduction, and only what they agreed to share is passed on."
+ },
+ "6.1": {
+  "prompt": "Which approach to gifts and favors does the lesson recommend?",
+  "options": [
+   "Accept anything under a small value without telling anyone at all",
+   "Give gifts that clearly show how much Resona appreciates the relationship",
+   "Picture their employer and your leader watching, and ask when unsure",
+   "Decline everything with a stern explanation of company policy to them"
+  ],
+  "correct": 2,
+  "explanation": "A leader keeps ordinary courtesies ordinary, gives and accepts nothing that could look like influence, and asks when unsure."
+ },
+ "6.2": {
+  "prompt": "You want to post a photo of a contact from an event. What should you do?",
+  "options": [
+   "Post it at once, since the event itself was public and open to all",
+   "Post it and remove it if the person complains about it afterward",
+   "Tag the person's employer so it reaches the right people quickly",
+   "Ask first and say where it might appear"
+  ],
+  "correct": 3,
+  "explanation": "Photographs and posts about people need clear permission, and the person should know where the photo may appear."
+ },
+ "6.3": {
+  "prompt": "Which of these belongs in your notes about a relationship?",
+  "options": [
+   "Names, roles, promises you made and the next step",
+   "Your private opinion of the person's character and habits",
+   "Details about the person's health or family troubles that you heard about",
+   "Anything the person told you in confidence during a conversation"
+  ],
+  "correct": 0,
+  "explanation": "Notes are short, accurate and appropriate: names, roles, promises and preferences, with nothing sensitive or unkind."
+ },
+ "6.4": {
+  "prompt": "What is a sound way to judge your own progress in relationship work?",
+  "options": [
+   "By how many people said yes this month, counted against a target",
+   "By how quickly contacts reply to your messages and invitations",
+   "By what you prepared and did, not by whether someone said yes",
+   "By how your results compare with those of other leaders around you"
+  ],
+  "correct": 2,
+  "explanation": "Judging effort rather than outcomes helps a leader stay steady through slow progress and rejection."
+ }
+}

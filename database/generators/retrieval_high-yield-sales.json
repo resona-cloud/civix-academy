@@ -1,0 +1,354 @@
+{
+ "1.1": {
+  "prompt": "A contact is enthusiastic about your product but says two colleagues must approve it. What is the most useful thing the seller can do?",
+  "options": [
+   "Press the contact to commit now, so the colleagues receive a finished decision",
+   "Ask what the colleagues will want to know and help the contact prepare accurate answers",
+   "Go around the contact and pitch the colleagues directly",
+   "Wait for the contact to report back, since the seller has no part in those conversations"
+  ],
+  "correct": 1,
+  "explanation": "In an organization the contact usually can't decide alone, so the seller's work includes helping them carry an accurate case to people the seller never meets."
+ },
+ "1.2": {
+  "prompt": "Which is the most dependable way to learn who plays which role in a customer's purchase?",
+  "options": [
+   "Read the organization chart and assign each person a role from their title",
+   "Assume the person with the most senior title is the decider and plan around them",
+   "Avoid asking altogether, because questions about roles feel intrusive to the customer",
+   "Ask respectful questions and treat everyone, gatekeepers included, with courtesy"
+  ],
+  "correct": 3,
+  "explanation": "People play different roles regardless of title, so a chart can mislead. Respectful questions are the dependable way to learn who matters."
+ },
+ "1.3": {
+  "prompt": "How does the lesson describe an organization's path from noticing a problem to buying?",
+  "options": [
+   "Unevenly and with loops back, so the seller asks where the customer is now",
+   "A fixed sequence of six steps, each finished before the next begins",
+   "A straight line that ends once the seller has finished the demonstration",
+   "A process identical in every organization, so a standard timeline can be relied on"
+  ],
+  "correct": 0,
+  "explanation": "Organizations move through the jobs in an uneven order, so the most helpful thing a seller can do is find out where the customer is and what has to happen next."
+ },
+ "1.4": {
+  "prompt": "A large customer asks for terms outside the published plans. What should the seller do?",
+  "options": [
+   "Promise to see what can be arranged and settle the details once the customer has signed the order",
+   "Offer a discount to keep the conversation moving and the buying group engaged through the week",
+   "Say it goes to the Business Owner, record what was asked, and give a date for an answer",
+   "Say the terms are fixed and end the discussion, so nobody expects an exception later"
+  ],
+  "correct": 2,
+  "explanation": "Organizational customers get the same limits on promises as any other customer. The seller doesn't improvise, and sends the request on with the details and a clear timeline."
+ },
+ "2.1": {
+  "prompt": "What is the best way to use qualifying questions such as MANA?",
+  "options": [
+   "As a strict pass-or-fail checklist applied during the first call to save everyone time",
+   "As a way to rank organizations by size alone before any conversation takes place",
+   "As a reason to drop any account that can't answer these questions on the spot",
+   "As topics to learn across several conversations, so both sides avoid wasted time"
+  ],
+  "correct": 3,
+  "explanation": "Qualifying works as topics to learn over time. Used mechanically it can reject good prospects and damage trust."
+ },
+ "2.2": {
+  "prompt": "Which approach to researching an organization does the lesson support?",
+  "options": [
+   "Collect everything findable about each contact, including personal details, to build rapport",
+   "Use public, professional information about the organization and role, held as questions",
+   "Treat what you find as settled, so that discovery questions aren't needed at all",
+   "Research only what competitors charge the organization"
+  ],
+  "correct": 1,
+  "explanation": "Research makes a first conversation more relevant when it stays within what is public and professional, and is treated as questions to check and not as conclusions."
+ },
+ "2.3": {
+  "prompt": "Why does an account map include a \"confirmed or assumed\" column?",
+  "options": [
+   "It ranks the people on the map by how likely they are to buy from the seller",
+   "It records which people should receive the proposal when it is sent",
+   "It shows what you have verified, so gaps in access and understanding stay visible",
+   "It lets you keep assumptions out of view of colleagues who read the map later"
+  ],
+  "correct": 2,
+  "explanation": "An account map is only useful if it separates what you know from what you suspect, because the gaps show where to learn more."
+ },
+ "2.4": {
+  "prompt": "What makes a plan more useful than a CRM record alone?",
+  "options": [
+   "It names each interaction's goal, dated next steps, and signals that would end the pursuit",
+   "It lists every contact the seller has spoken to, with the date and length of each call",
+   "It states the price the seller expects to quote and the date the deal should close",
+   "It keeps the seller's best guess at the customer's budget for the year"
+  ],
+  "correct": 0,
+  "explanation": "A plan turns scattered records into decisions about where to spend time, which is why it includes goals, dated steps, and signals that would end the pursuit."
+ },
+ "3.1": {
+  "prompt": "Which opening best follows the lesson's guidance for a first contact?",
+  "options": [
+   "A long summary of the product's features, so the person has full context before replying",
+   "A claim of an existing relationship, to get past the gatekeeper and reach the decider",
+   "A real connection or observation, who you are and why you're calling, and an easy way to decline",
+   "A short message that leaves out why you're calling, to create curiosity about the product"
+  ],
+  "correct": 2,
+  "explanation": "A first contact works when it is honest about who you are and why you're reaching out, and when the other person can decline easily."
+ },
+ "3.2": {
+  "prompt": "What is the right way to treat a gatekeeper?",
+  "options": [
+   "With courtesy and honesty about who you are and why you're calling, following their process",
+   "As an obstacle to get around by using a different phone number or contact route",
+   "With a small gift to earn their goodwill and move your request up the list",
+   "As someone you may mislead if that helps you reach the person who decides"
+  ],
+  "correct": 0,
+  "explanation": "Gatekeepers are people doing their jobs and often hold useful knowledge. Courtesy, honesty, and following their process is both right and practical."
+ },
+ "3.3": {
+  "prompt": "How should a seller end a first meeting with a team?",
+  "options": [
+   "With a full demonstration of every feature, so nobody leaves with questions",
+   "With a request that the group sign the same day",
+   "By leaving the next step open, so the group doesn't feel pressured",
+   "With a dated next step that is confirmed in writing afterward"
+  ],
+  "correct": 3,
+  "explanation": "A good first meeting produces understanding and a clear, dated next step, confirmed in writing, instead of becoming a presentation."
+ },
+ "3.4": {
+  "prompt": "Rules for business outreach differ by channel and place. What is the safest approach?",
+  "options": [
+   "Assume consumer rules don't apply to businesses, so no rules apply to business outreach",
+   "Use approved tools and cleared channels, stop when asked, and ask first when unsure",
+   "Pick whichever channel gets the fastest reply and sort out the rules afterward",
+   "Treat the rules as settled and identical in every state, so one checklist covers all"
+  ],
+  "correct": 1,
+  "explanation": "Several overlapping rules apply and some are unsettled, so the safe path is approved tools, cleared channels, stopping when asked, and asking first when unsure."
+ },
+ "4.1": {
+  "prompt": "A customer gives a cost figure during discovery. How should the seller treat it?",
+  "options": [
+   "As the customer's own estimate, written down in their words, not as verified fact",
+   "As a fact that can be used to promise savings in the written proposal later",
+   "As a number to correct with the seller's own industry average, to keep it realistic",
+   "As confidential information, so it should not be written down anywhere"
+  ],
+  "correct": 0,
+  "explanation": "Discovery works best when every number is treated as the customer's own estimate, which keeps any later value case honest."
+ },
+ "4.2": {
+  "prompt": "Two stakeholders describe the same problem differently. What should the seller do?",
+  "options": [
+   "Side with the one who has more authority, since that person will decide in the end",
+   "Tell each of them privately that the other is mistaken about the problem",
+   "Summarize both views fairly without taking sides, and ask what has been missed",
+   "Adopt the view that makes the product look best, because it will be easiest to present"
+  ],
+  "correct": 2,
+  "explanation": "In a group, discovery means asking each person about the part they know and summarizing differing views fairly, without taking sides."
+ },
+ "4.3": {
+  "prompt": "A contact says they can't share part of the organization's decision process. What should the seller do?",
+  "options": [
+   "Press until they explain, since the seller needs it to plan",
+   "Accept that gracefully and plan with what is known",
+   "Ask someone else in the organization without telling the contact",
+   "Assume the worst and end the conversation"
+  ],
+  "correct": 1,
+  "explanation": "Asking plainly and accepting gracefully when the customer can't answer preserves trust and still lets the seller plan realistically."
+ },
+ "4.4": {
+  "prompt": "After discovery, the product fits only part of an organization's need. What does the lesson recommend?",
+  "options": [
+   "Recommend it anyway and hope the gap closes later, once the customer is using it",
+   "Leave the gap unmentioned so that the conversation stays positive and moving",
+   "End all contact, since a partial fit can never work out well for anyone",
+   "Say what it does and doesn't do, and say \"not a fit\" or \"not yet\" respectfully if true"
+  ],
+  "correct": 3,
+  "explanation": "An honest fit check protects the customer and Resona's reputation. A clear, respectful no, or \"not yet,\" is better than an overstated yes."
+ },
+ "5.1": {
+  "prompt": "Which approach keeps a value estimate for an organization honest?",
+  "options": [
+   "Use an industry statistic, since it carries more weight than the customer's own numbers",
+   "Build it from the customer's own numbers, show assumptions, and claim only what you can support",
+   "Round the benefit up a little, so that the estimate stays safely above the cost",
+   "Present a single savings figure without its inputs, to keep the case simple and clear"
+  ],
+  "correct": 1,
+  "explanation": "A group can defend a purchase when the value is built from the customer's own numbers, with assumptions in view and only supportable claims."
+ },
+ "5.2": {
+  "prompt": "How should a seller adapt a presentation for different stakeholders in a group?",
+  "options": [
+   "Give everyone the same honest case, and change only the emphasis and examples to fit each role",
+   "Tell each person whatever matters most to them, even if colleagues would hear something different",
+   "Present only to the most senior person and let them relay it",
+   "Keep every message identical, with no change in emphasis for any role"
+  ],
+  "correct": 0,
+  "explanation": "A tailored pitch that differs from person to person can split the group. One consistent case with role-specific emphasis helps people agree."
+ },
+ "5.3": {
+  "prompt": "What makes a demonstration or pilot useful as proof for a group?",
+  "options": [
+   "A polished show of every feature, which persuades better than agreeing criteria first",
+   "A free trial with no end date and no defined measure of success for the group",
+   "A reference to another customer's results, used without telling that customer first",
+   "Testing against the customer's own situation, with agreed criteria and honest limits"
+  ],
+  "correct": 3,
+  "explanation": "Proof works when it lets the group test the product against their own situation, and when any use of another customer's experience has that customer's permission."
+ },
+ "5.4": {
+  "prompt": "How should a seller check a proposal before sending it?",
+  "options": [
+   "Make it as long as possible so that nothing at all is left out of the case",
+   "Read it as the customer's champion would, to confirm that it is persuasive enough",
+   "Read it as their skeptical finance reviewer would, and fix what you couldn't defend",
+   "Have a colleague check the formatting, since the content was agreed in conversation"
+  ],
+  "correct": 2,
+  "explanation": "A written summary has to be accurate and checkable, because the whole group will rely on it. Reading it skeptically finds what can't be defended."
+ },
+ "6.1": {
+  "prompt": "A group says, \"We'll keep what we have.\" What response does the lesson recommend?",
+  "options": [
+   "Warn them about everything they might lose by waiting, so the risk is clear to them",
+   "Offer a one-time discount that expires this week, so that they can act without delay",
+   "Treat it as a closed no, and stop all contact so as not to waste their time or yours",
+   "Respect what works today, use their own numbers, and offer a small scoped next step if it fits"
+  ],
+  "correct": 3,
+  "explanation": "Doing nothing is often the real alternative. The honest response respects the current approach and offers a small next step only if the product truly fits."
+ },
+ "6.2": {
+  "prompt": "A customer's security team sends a questionnaire. What should the seller do?",
+  "options": [
+   "Fill it in using whatever the seller believes is true about the product and the company",
+   "Say the company is certified, to avoid delaying the deal while the review proceeds",
+   "Pass it to the right person at Resona, and be honest about gaps in what the company has",
+   "Ignore it unless the customer raises it again, since it will probably be dropped"
+  ],
+  "correct": 2,
+  "explanation": "Reviews are a normal part of organizational buying. The seller learns about them early and passes the questions on without guessing."
+ },
+ "6.3": {
+  "prompt": "A customer asks for custom team terms. What does the lesson tell the seller to do?",
+  "options": [
+   "Explain the published plans, send the request to the Business Owner with details and a timeline",
+   "Hint that the request will probably be approved, to keep goodwill with the customer",
+   "Agree in principle and adjust the paperwork later, once the customer has signed",
+   "Decline at once, without recording the request, so nobody expects a different answer"
+  ],
+  "correct": 0,
+  "explanation": "Sellers explain the published plans, pass everything else on with details and a timeline, and never hint at an outcome they don't control."
+ },
+ "6.4": {
+  "prompt": "Which matches the lesson's guidance on competitors?",
+  "options": [
+   "Point out a competitor's weaknesses to show the contrast",
+   "Make honest, truthful comparisons, and never disparage",
+   "Avoid mentioning competitors even when the customer asks",
+   "Describe a competitor's pricing as unreliable even if you haven't seen it"
+  ],
+  "correct": 1,
+  "explanation": "Honest comparisons are fine, and disparagement is not Resona's way."
+ },
+ "7.1": {
+  "prompt": "What does a good shared plan with a customer look like?",
+  "options": [
+   "Dated next steps with an owner for each, where the customer sets their own dates",
+   "A schedule the seller sets, with deadlines meant to speed up the group's decision",
+   "A list of the seller's tasks only, since the customer already has its own plan",
+   "A commitment to terms beyond the published plans, once the group has agreed to them"
+  ],
+  "correct": 0,
+  "explanation": "A shared plan keeps a long decision moving by showing who does what and when. It works because the customer owns their own steps and nothing in it is a disguised deadline."
+ },
+ "7.2": {
+  "prompt": "How should a seller treat a champion inside the customer?",
+  "options": [
+   "Ask them to push for the deal, even if doing so could put their standing at risk",
+   "Label them in documents the customer could read, so that colleagues know who they are",
+   "Share their private comments with their colleagues, to build wider support for the deal",
+   "Give them accurate material, protect confidences, and never ask for risky favors"
+  ],
+  "correct": 3,
+  "explanation": "A champion helps a group decide, and the seller's duty is to keep them safe: accurate material, protected confidences, no risky requests."
+ },
+ "7.3": {
+  "prompt": "What should happen at handoff after a sale?",
+  "options": [
+   "The seller steps away, since the customer now works with a different team on everything",
+   "The seller passes on people, goals, promises, and open items for one continuous experience",
+   "The seller keeps the details privately, in case the customer calls with a question later",
+   "Only the contract is passed on, since it contains everything that was agreed in the sale"
+  ],
+  "correct": 1,
+  "explanation": "A clean handoff transfers the people, goals, promises, and open items so every promise stays visible."
+ },
+ "7.4": {
+  "prompt": "What should be true before a decision meeting with a group?",
+  "options": [
+   "The seller has persuaded the strongest skeptic in a private conversation beforehand",
+   "The price has been reduced to settle the concerns that are still open in the group",
+   "Every concern raised has been answered or scheduled, so nothing is a surprise",
+   "The seller has set an urgent deadline in order to move the group toward a decision"
+  ],
+  "correct": 2,
+  "explanation": "A group decision goes best when the ground has been prepared so nothing surprises anyone, and the seller then asks plainly and waits."
+ },
+ "8.1": {
+  "prompt": "What sits at the center of the success plan after a sale?",
+  "options": [
+   "The seller's quota for the quarter and the revenue the account will add to it",
+   "A list of additional products to introduce during the first ninety days after signing",
+   "The result the customer said, in their own words, would make the purchase worthwhile",
+   "The list of features that were covered in the demonstration before the purchase"
+  ],
+  "correct": 2,
+  "explanation": "The first ninety days shape how a customer feels about everything that follows, so the customer's own measure of success stays in view."
+ },
+ "8.2": {
+  "prompt": "When is it appropriate to raise expansion or renewal?",
+  "options": [
+   "As soon as the customer signs, so that the additional use is locked in early",
+   "When it follows results the customer has seen, at published plans, with honest notice of terms",
+   "Whenever a quarter needs a boost, since customers can always say no to the offer",
+   "Only after offering a discount for an early commitment, to make the offer attractive"
+  ],
+  "correct": 1,
+  "explanation": "Expansion and renewal grow from results the customer has actually seen, and they follow the same published plans and honest disclosure as a first sale."
+ },
+ "8.3": {
+  "prompt": "What should you do before giving or accepting anything of value from a customer?",
+  "options": [
+   "Go ahead if it is small, because small gifts never matter to anyone in the end",
+   "Do it privately, so that nobody involved feels awkward about the gift or the offer",
+   "Decide for yourself, since only you can know what your own intent really is",
+   "Picture the customer's employer reading about it, and ask your leader if unsure"
+  ],
+  "correct": 3,
+  "explanation": "A gift to a customer's employee can look like an attempt to influence a decision, so the test is how it would look to others, and asking first when unsure."
+ },
+ "8.4": {
+  "prompt": "What makes a pipeline report useful to leaders?",
+  "options": [
+   "It is honest about where each opportunity stands, so leaders can rely on it",
+   "It is optimistic and encouraging, so that the whole team stays motivated each week",
+   "It lists only the opportunities that seem likely to close in the current quarter",
+   "It stays the same from week to week, unless and until a deal actually closes"
+  ],
+  "correct": 0,
+  "explanation": "Accurate records and honest reports let leaders and colleagues rely on what you say. An optimistic report does harm because decisions are made from it."
+ }
+}

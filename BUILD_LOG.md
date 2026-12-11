@@ -378,3 +378,46 @@ Checkpoint record of completed work, for tracking builds and merge points.
     already open can last until its token expires (about an hour by default).
   - Verified: `tsc --noEmit` and `next build` clean. **Not verified**: against
     live Supabase Auth or in a signed-in browser.
+
+## 2026-12-10
+
+- Added the **High Yield Sales** course as `0029_high_yield_sales_course.sql`
+  (**not yet applied**, 294 KB), generated from the eight modules in
+  `Courses/High Yield Sales/` by the new, reusable
+  `database/generators/course_from_markdown.py` (config and retrieval questions
+  beside it). The sources were already written to the style guide, so there was
+  no rewrite pass. Same model and decisions as Procurement Foundations and Sales
+  Essentials: 8 modules, 40 lessons (32 plus 8 module checks), 197 pages,
+  96 gated activities (32 new per-lesson retrieval questions plus 64 check
+  questions), a 12-question course-end review as the exam (80%) and a 7-question
+  Quick Review, 97 scoped glossary terms ("Discovery" already exists as a shared
+  term and is skipped), about 239 minutes. Published but unreachable until
+  someone is assigned; Resona Foundations still has to be finished first.
+  - Retrieval questions were written for this pass: answers spread 8/8/8/8 over
+    A to D, and the correct option is the longest in 10 of 32. Module check and
+    review answers come from the source; explanations are still the stub
+    "Correct answer: ...".
+  - Verified: migration run against a copy of the live table definitions in
+    PGlite (counts, one correct option per question, unique question ids, no
+    markdown left in the text). **Not verified**: live database or a signed-in
+    browser.
+  - **Open items from the author's notes, before assigning anyone:** counsel
+    review of 1.4, 2.2, 3.4 (all of it), 5.1, 5.3, 6.2 to 6.4, 7.3 and 8.2 to
+    8.3 (including Georgia B2B auto-renewal); a written contact policy, research
+    and data policy, field-visit policy and approved tools; an approved-claims
+    list and reference permission process; who may sign for Resona; published
+    team and enterprise terms; who answers security questionnaires and whether
+    Resona holds any certification; who owns onboarding for team customers; a
+    gifts policy (the lesson's rules are conservative defaults). Lessons name
+    "Resona's Business Owner (Joseph)" as the person who handles non-standard
+    terms; update 1.4, the module headers and 6.3 if that changes. Gartner and
+    CIENCE figures are labeled in the lessons and should be confirmed or removed.
+
+## 2026-12-10 — Relationship Building course (migration 0030)
+
+Generated from `Courses/Relationship Building/` with `database/generators/course_from_markdown.py` (config `courses_relationship-building.json`, retrieval questions `retrieval_relationship-building.json`). Not applied until the owner runs it.
+
+- 6 modules, 24 lessons plus 6 module checks, 139 pages, 72 activities, 12-question course-end review, Quick Review 7, 70 glossary terms, about 181 minutes.
+- Same decisions as High Yield Sales: every activity gates at 100%, one authored multiple-choice retrieval question per lesson, no auto-enrollment, author's notes not published.
+- Lesson 5.2 (Meeting Potential Talent) carried an editor note: **counsel must review it before anyone is assigned this course** (how work is described and how workers are classified). Not published as text.
+- Open items: counsel review of 5.2 (and 6.1–6.3 on gifts, recording and records); the person who handles partnership notes ("Business Owner"), sponsorship and public-statement decisions, and talent offers must be named by Resona; a company gifts policy and a records location are assumed by the lessons.
