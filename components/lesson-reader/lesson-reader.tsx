@@ -170,7 +170,7 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
         <div className="mt-5 max-w-md"><ProgressBar completed={completedPages.size} total={lesson.pages.length} /><p className="mt-2 text-xs text-slate-400">{visitedPages.size} pages visited - {persistenceMode === "supabase" ? "persisted" : "local mock mode"}</p></div>
       </header>
 
-      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_18rem]">
+      <div className="md:grid md:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_18rem]">
         <LessonSidebar activeLessonId={lesson.lesson.id} activePageIndex={activePageIndex} bookmarks={bookmarks} completedLessonIds={new Set(completedLessonIds)} lockedPageIds={lockedPageIds} modules={lesson.modules} onPageSelect={goToPage} pages={lesson.pages} />
 
         <article className="min-w-0 px-6 py-8 sm:px-10 lg:py-10">
@@ -197,7 +197,7 @@ export function LessonReader({ lesson, completedLessonIds }: { lesson: LessonRea
           </nav>
         </article>
 
-        <div className="lg:col-span-2 xl:col-span-1">
+        <div className="md:col-span-2 xl:col-span-1">
           <NotesPanel note={notes[activePage.id] ?? ""} onChange={(note) => setNotes((current) => ({ ...current, [activePage.id]: note }))} onSave={saveCurrentNote} pageTitle={activePage.title} persistenceMode={persistenceMode} saving={savingNote} />
         </div>
       </div>
